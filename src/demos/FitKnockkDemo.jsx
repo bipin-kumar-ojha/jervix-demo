@@ -1,7 +1,6 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import {
   ArrowRight,
-  Calendar,
   CheckCircle2,
   Clock,
   Dumbbell,
@@ -11,10 +10,8 @@ import {
   MapPin,
   Menu,
   MessageCircle,
-  Quote,
   ShieldCheck,
   Smartphone,
-  Sparkles,
   Sun,
   Users,
   X,
@@ -130,6 +127,81 @@ const SAMPLE_PARTNERS = [
   },
 ];
 
+const FITKNOCKK_F_PATHS = [
+  'M7 22.5C28 15.5 56 9.5 89 5.5C64 13 38 19.5 11 25.5L7 22.5Z',
+  'M27.5 17.5L33.5 16L23.5 64.5L17.5 71L18.5 63.5L27.5 17.5Z',
+  'M8 44.5C26 40 46 36 69 33.5C50 38.5 31 43 10.5 47.5L8 44.5Z',
+];
+
+const FITKNOCKK_F_MASK = `url("data:image/svg+xml,${encodeURIComponent(
+  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 92 74">${FITKNOCKK_F_PATHS.map(
+    (d) => `<path d="${d}" fill="#000"/>`
+  ).join('')}</svg>`
+)}")`;
+
+function FitKnockkKnockoutWordmark() {
+  return (
+    <div
+      aria-hidden="true"
+      className="inline-flex max-w-full items-end justify-center select-none"
+    >
+      <div className="relative shrink-0 h-[clamp(2.85rem,10.5vw,8.4rem)] w-[clamp(3.55rem,13vw,10.4rem)] -mr-[clamp(1.05rem,3.8vw,3.05rem)] translate-y-[6%]">
+        <div
+          className="animate-fitknockk-f-fill absolute inset-0"
+          style={{
+            WebkitMaskImage: FITKNOCKK_F_MASK,
+            maskImage: FITKNOCKK_F_MASK,
+            WebkitMaskSize: 'contain',
+            maskSize: 'contain',
+            WebkitMaskRepeat: 'no-repeat',
+            maskRepeat: 'no-repeat',
+            WebkitMaskPosition: 'center',
+            maskPosition: 'center',
+          }}
+        />
+        <svg
+          viewBox="0 0 92 74"
+          fill="none"
+          className="pointer-events-none absolute inset-0 h-full w-full"
+        >
+          {FITKNOCKK_F_PATHS.map((d) => (
+            <path
+              key={d}
+              d={d}
+              stroke="rgba(255, 255, 255, 0.36)"
+              strokeWidth="0.9"
+            />
+          ))}
+        </svg>
+      </div>
+      <span
+        style={{ fontFamily: 'var(--font-fit-sans)' }}
+        className="animate-fitknockk-wordmark inline-block origin-left scale-x-[1.09] -skew-x-3 text-[clamp(1.8rem,6.6vw,5.4rem)] font-black uppercase italic tracking-[0.11em] leading-none pr-[0.22em] mr-[0.22em] pb-[0.06em]"
+      >
+        ITKNOCKK
+      </span>
+    </div>
+  );
+}
+
+const WHATSAPP_NUMBER = '';
+
+function WhatsAppGlyph({ className = 'h-4 w-4' }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="currentColor" className={className} aria-hidden="true">
+      <path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.15 1.6 5.96L0 24l6.33-1.66a11.87 11.87 0 0 0 5.73 1.46h.01c6.56 0 11.9-5.34 11.9-11.9 0-3.18-1.24-6.16-3.45-8.42ZM12.07 21.8h-.01a9.86 9.86 0 0 1-5.03-1.38l-.36-.21-3.76.99 1-3.66-.24-.38a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.13 1.03 7 2.9a9.83 9.83 0 0 1 2.9 7c0 5.46-4.44 9.9-9.89 9.9Zm5.42-7.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.76-1.66-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.22 3.08.15.2 2.1 3.21 5.09 4.5.71.31 1.27.49 1.7.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35Z" />
+    </svg>
+  );
+}
+
+function buildWhatsAppUrl(heading, fields) {
+  const lines = [
+    heading,
+    ...fields.filter(([, val]) => val && String(val).trim()).map(([k, val]) => `• ${k}: ${String(val).trim()}`),
+  ].join('\n');
+  return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(lines)}`;
+}
+
 const LAUNCH_METRICS = [
   { value: '10 Days', label: 'Winter Mobile App Launch' },
   { value: '3x More', label: 'Workout Consistency With a Buddy' },
@@ -156,7 +228,14 @@ const FAQS = [
   },
 ];
 
+const HERO_SCENES = [
+  '/images/fitknockk/ai-running-partners.jpg',
+  '/images/fitknockk/ai-garden-gupshup.jpg',
+  '/images/fitknockk/ai-exercise-partners.jpg',
+];
+
 export default function FitKnockkDemo() {
+  const [heroSceneIdx, setHeroSceneIdx] = useState(0);
   const [activeModeId, setActiveModeId] = useState(PARTNER_MODES[0].id);
   const [finderFilter, setFinderFilter] = useState('all');
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -165,6 +244,43 @@ export default function FitKnockkDemo() {
   const [waitlistInterest, setWaitlistInterest] = useState('Gym Partner');
   const [waitlistSubmitted, setWaitlistSubmitted] = useState(false);
   const [inlineWaitlistSent, setInlineWaitlistSent] = useState(false);
+
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setHeroSceneIdx((prev) => (prev + 1) % HERO_SCENES.length);
+    }, 4500);
+    return () => clearInterval(timer);
+  }, []);
+
+  // Sticky Bottom WhatsApp Quick Enquiry state (blank destination number)
+  const [waOpen, setWaOpen] = useState(false);
+  const [waName, setWaName] = useState('');
+  const [waContact, setWaContact] = useState('');
+  const [waActivity, setWaActivity] = useState('Gym Partners');
+  const [waCity, setWaCity] = useState('');
+  const [waNotes, setWaNotes] = useState('');
+  const [waLastUrl, setWaLastUrl] = useState('');
+
+  const handleOpenWhatsAppWidget = () => {
+    if (!waOpen) {
+      setWaActivity(activeMode.label);
+      setWaLastUrl('');
+    }
+    setWaOpen((prev) => !prev);
+  };
+
+  const handleWhatsAppSubmit = (e) => {
+    e.preventDefault();
+    const url = buildWhatsAppUrl('Hello FitKnockk Team, I have a quick winter launch enquiry:', [
+      ['Name', waName],
+      ['Contact', waContact],
+      ['Partner Vibe', waActivity],
+      ['City & Time Slot', waCity],
+      ['Notes', waNotes],
+    ]);
+    setWaLastUrl(url);
+    window.open(url, '_blank', 'noopener,noreferrer');
+  };
 
   const activeMode = useMemo(
     () => PARTNER_MODES.find((m) => m.id === activeModeId) || PARTNER_MODES[0],
@@ -183,7 +299,10 @@ export default function FitKnockkDemo() {
   };
 
   return (
-    <div className="min-h-screen bg-white text-[#111115]">
+    <div
+      style={{ fontFamily: 'var(--font-fit-sans)' }}
+      className="min-h-screen bg-white text-[#111115]"
+    >
       {/* Top Winter Launch Announcement Bar */}
       <div className="bg-[#111115] text-[11px] text-white/85">
         <div className="mx-auto flex max-w-[1320px] flex-wrap items-center justify-between gap-2 px-6 py-2.5">
@@ -251,15 +370,18 @@ export default function FitKnockkDemo() {
           </nav>
 
           <div className="flex items-center gap-2.5">
-            <a
-              href="https://www.instagram.com/fitknockk/?hl=en"
-              target="_blank"
-              rel="noreferrer"
-              className="hidden sm:inline-flex items-center gap-1.5 rounded-full bg-[#fdf2f7] px-4 py-2 text-xs font-bold text-[#e11d74] hover:bg-[#fce7f3] transition"
+            <button
+              type="button"
+              onClick={() => {
+                setWaActivity(activeMode.label);
+                setWaLastUrl('');
+                setWaOpen(true);
+              }}
+              className="hidden sm:inline-flex items-center gap-1.5 rounded-full bg-[#f0fdf4] px-4 py-2 text-xs font-bold text-[#15803d] hover:bg-[#dcfce7] transition"
             >
-              <Instagram className="h-3.5 w-3.5" />
-              <span>Follow Launch</span>
-            </a>
+              <WhatsAppGlyph className="h-3.5 w-3.5" />
+              <span>Quick Enquiry</span>
+            </button>
             <button
               type="button"
               onClick={() => openWaitlist('Founding Winter Member')}
@@ -304,146 +426,167 @@ export default function FitKnockkDemo() {
         )}
       </header>
 
-      {/* Joyful Winter Launch Hero */}
+      {/* Luxury Obsidian Editorial Hero */}
       <section
         id="top"
-        className="relative overflow-hidden bg-gradient-to-br from-[#fff5f9] via-white to-[#fdf2f7]"
+        className="relative overflow-hidden bg-[#0b090d] text-white"
       >
-        <div className="mx-auto grid max-w-[1320px] gap-12 px-6 py-16 lg:grid-cols-12 lg:items-center lg:py-22">
-          {/* Left Editorial Pitch */}
-          <div className="lg:col-span-6 space-y-6">
-            <div className="inline-flex items-center gap-2 rounded-full bg-[#fce7f3] px-4 py-1.5 text-xs font-bold text-[#be185d]">
-              <Sparkles className="h-3.5 w-3.5" />
-              <span>Launching This Winter • Only 10 Days Left</span>
+        {/* Translucent Animated Multi-Scene Background Reel */}
+        <div className="pointer-events-none absolute inset-0" aria-hidden="true">
+          {HERO_SCENES.map((src, idx) => (
+            <img
+              key={src}
+              src={src}
+              alt=""
+              className={`animate-fitknockk-kenburns absolute inset-0 h-full w-full object-cover object-center brightness-[0.72] contrast-105 saturate-105 transition-opacity duration-1000 ${
+                idx === heroSceneIdx ? 'opacity-100' : 'opacity-0'
+              }`}
+            />
+          ))}
+          <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(11,9,13,0.68)_0%,rgba(11,9,13,0.42)_48%,rgba(11,9,13,0.16)_100%)]" />
+          <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(11,9,13,0.28)_0%,transparent_35%,rgba(11,9,13,0.58)_100%)]" />
+          <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_78%_34%,rgba(225,29,116,0.2)_0%,transparent_54%)]" />
+        </div>
+
+        <div className="relative z-10 mx-auto max-w-[1320px] px-6 pt-14 pb-10 lg:pt-20 lg:pb-12">
+          <div className="grid gap-14 lg:grid-cols-12 lg:items-center">
+            {/* Left Minimal Editorial Pitch */}
+            <div className="lg:col-span-6 space-y-6">
+              <div className="inline-flex items-center gap-2.5 rounded-full border border-white/20 bg-[#0b090d]/45 px-4 py-1.5 backdrop-blur-md">
+                <span className="relative flex h-2 w-2">
+                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#f472b6] opacity-75" />
+                  <span className="relative inline-flex h-2 w-2 rounded-full bg-[#e11d74]" />
+                </span>
+                <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#f472b6]">
+                  Winter 2026 • Launching in 10 Days
+                </span>
+              </div>
+
+              <div className="space-y-3">
+                <div className="inline-flex items-end select-none">
+                  <svg
+                    viewBox="0 0 92 74"
+                    fill="none"
+                    aria-hidden="true"
+                    className="h-11 w-14 sm:h-13 sm:w-16 lg:h-[4rem] lg:w-[5rem] shrink-0 translate-y-0.5"
+                  >
+                    <defs>
+                      <linearGradient id="fitknockkLogoF" x1="8" y1="6" x2="88" y2="70" gradientUnits="userSpaceOnUse">
+                        <stop offset="0%" stopColor="#f472b6" />
+                        <stop offset="100%" stopColor="#e11d74" />
+                      </linearGradient>
+                    </defs>
+                    {/* Wide, sharp top wing */}
+                    <path
+                      d="M7 22.5C28 15.5 56 9.5 89 5.5C64 13 38 19.5 11 25.5L7 22.5Z"
+                      fill="url(#fitknockkLogoF)"
+                    />
+                    {/* Sharp tapered vertical stem */}
+                    <path
+                      d="M27.5 17.5L33.5 16L23.5 64.5L17.5 71L18.5 63.5L27.5 17.5Z"
+                      fill="url(#fitknockkLogoF)"
+                    />
+                    {/* Wide, sharp crossbar */}
+                    <path
+                      d="M8 44.5C26 40 46 36 69 33.5C50 38.5 31 43 10.5 47.5L8 44.5Z"
+                      fill="url(#fitknockkLogoF)"
+                    />
+                  </svg>
+                  <span
+                    style={{ fontFamily: 'var(--font-fit-sans)' }}
+                    className="-ml-5 sm:-ml-6 lg:-ml-8 inline-block origin-left scale-x-[1.08] -skew-x-2 text-3xl sm:text-4xl lg:text-[2.75rem] font-extrabold uppercase italic tracking-[0.12em] leading-none bg-gradient-to-r from-white via-[#fce7f3] to-[#f9a8d4] bg-clip-text text-transparent pr-3 pb-1"
+                  >
+                    ITKNOCKK
+                  </span>
+                </div>
+
+                <h1
+                  style={{ fontFamily: 'var(--font-fit-editorial)' }}
+                  className="text-2xl font-bold tracking-[-0.025em] text-white sm:text-3xl lg:text-[2.25rem] leading-[1.2]"
+                >
+                  Real Partners for Every{' '}
+                  <span className="block italic font-semibold text-white/90">
+                    Gym, Run &amp; Morning Walk.
+                  </span>
+                </h1>
+              </div>
+
+              <p className="max-w-md text-base leading-relaxed text-white/80 font-normal">
+                Built so nobody skips a workout feeling alone—match nearby, stay consistent, and enjoy every session together.
+              </p>
+
+              <div className="flex flex-wrap items-center gap-4 pt-2">
+                <button
+                  type="button"
+                  onClick={() => openWaitlist('Founding Winter Member')}
+                  className="inline-flex items-center gap-2.5 rounded-full bg-[#e11d74] px-8 py-4 text-xs font-bold uppercase tracking-[0.14em] text-white transition hover:bg-[#be185d]"
+                >
+                  <span>Claim Early Access</span>
+                  <ArrowRight className="h-4 w-4" />
+                </button>
+                <a
+                  href="#how"
+                  className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-[#0b090d]/35 px-7 py-4 text-xs font-bold uppercase tracking-[0.14em] text-white backdrop-blur-md transition hover:bg-white/15"
+                >
+                  <span>How It Works</span>
+                </a>
+              </div>
             </div>
 
-            <h1 className="text-4xl font-extrabold tracking-tight text-[#111115] sm:text-5xl lg:text-[3.7rem] leading-[1.04]">
-              Never Skip a Workout{' '}
-              <span className="font-serif italic font-semibold text-[#e11d74]">
-                Alone Again.
-              </span>
-            </h1>
+            {/* Right Sculptural Arch Gallery Composition */}
+            <div className="lg:col-span-6">
+              <div className="relative mx-auto max-w-[460px] lg:ml-auto lg:mr-4 py-4">
+                {/* Architectural Hairline Halo Rings */}
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute -inset-6 rounded-full border border-white/20"
+                />
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute -right-10 top-12 h-64 w-64 rounded-full bg-[#e11d74]/22 blur-3xl"
+                />
 
-            <p className="max-w-xl text-base leading-relaxed text-[#3f3f46] sm:text-lg">
-              Thinking <strong className="text-[#111115]">“I’m alone to go to the gym or morning walk”</strong>{' '}
-              is the #1 reason fitness plans stop. <strong className="text-[#e11d74]">FitKnockk</strong>{' '}
-              matches you with happy, verified workout, running, and garden gup-shup partners right
-              in your neighborhood.
-            </p>
+                {/* Main Tall Arch Portrait */}
+                <div className="group relative overflow-hidden rounded-t-full rounded-b-[2.5rem] border border-white/25 bg-[#161218] aspect-[4/4.6]">
+                  <img
+                    src="/images/fitknockk/ai-gym-partners.jpg"
+                    alt="Happy gym partners training together with FitKnockk"
+                    className="h-full w-full object-cover object-center transition duration-700 group-hover:scale-[1.03]"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#0b090d]/45 via-transparent to-transparent" />
+                </div>
 
-            {/* Launch Countdown Pill Strip */}
-            <div className="inline-flex flex-wrap items-center gap-3 rounded-2xl bg-white px-5 py-3.5">
-              <div className="flex items-center gap-2 text-xs font-bold text-[#111115]">
-                <Calendar className="h-4 w-4 text-[#e11d74]" />
-                <span>Winter Release Countdown:</span>
+                {/* Floating Quiet Glass Tag */}
+                <div className="hidden sm:inline-flex items-center gap-2 rounded-full border border-white/20 bg-[#0b090d]/60 px-4 py-2 text-[11px] font-semibold tracking-wider text-white backdrop-blur-md absolute -right-6 top-14">
+                  <span className="h-1.5 w-1.5 rounded-full bg-[#f472b6]" />
+                  <span>FitKnockk • Partner Match</span>
+                </div>
+
+                {/* Offset Garden Gup-Shup Vignette Circle */}
+                <div className="absolute -left-4 bottom-6 h-32 w-32 sm:-left-10 sm:h-40 sm:w-40 overflow-hidden rounded-full ring-[5px] ring-white/20 bg-[#161218]">
+                  <img
+                    src="/images/fitknockk/ai-garden-gupshup.jpg"
+                    alt="Friends enjoying morning walk and garden gup-shup"
+                    className="h-full w-full object-cover object-center"
+                  />
+                </div>
               </div>
-              <div className="flex items-center gap-2 font-mono text-xs font-extrabold">
-                <span className="rounded-lg bg-[#fce7f3] px-2.5 py-1 text-[#be185d]">10 DAYS</span>
-                <span className="rounded-lg bg-[#f4f4f5] px-2.5 py-1 text-[#111115]">iOS &amp; Android</span>
-              </div>
-            </div>
-
-            <div className="flex flex-wrap items-center gap-3 pt-1">
-              <button
-                type="button"
-                onClick={() => openWaitlist('Founding Winter Pass')}
-                className="inline-flex items-center gap-2 rounded-full bg-[#e11d74] px-7 py-3.5 text-sm font-bold text-white transition hover:bg-[#be185d]"
-              >
-                <span>Reserve Your Launch Spot</span>
-                <ArrowRight className="h-4 w-4" />
-              </button>
-              <a
-                href="#activities"
-                className="inline-flex items-center gap-2 rounded-full bg-white px-6 py-3.5 text-sm font-bold text-[#111115] transition hover:bg-[#fce7f3]"
-              >
-                <span>See Partner Vibes</span>
-              </a>
             </div>
           </div>
 
-          {/* Right Stage: Interactive FitKnockk App Preview + Joyful Photo Stack */}
-          <div className="lg:col-span-6">
-            <div className="grid gap-4 sm:grid-cols-12 sm:items-center">
-              {/* Sleek Brand-Matched Phone Preview */}
-              <div className="sm:col-span-6 rounded-[2.2rem] bg-[#111115] p-3 text-white">
-                <div className="overflow-hidden rounded-[1.7rem] bg-gradient-to-b from-white via-[#fff5f9] to-[#fce7f3] p-4 text-[#111115]">
-                  <div className="mx-auto mb-3 h-4 w-20 rounded-full bg-[#111115]" />
-                  <div className="flex items-center justify-between pb-3">
-                    <img
-                      src="/images/fitknockk/logo.png"
-                      alt="FitKnockk App"
-                      className="h-6 w-auto object-contain"
-                    />
-                    <span className="rounded-full bg-[#e11d74] px-2.5 py-0.5 text-[9px] font-bold text-white">
-                      LIVE IN 10D
-                    </span>
-                  </div>
-
-                  <div className="rounded-2xl bg-white p-3 space-y-2.5">
-                    <div className="text-[10px] font-bold uppercase tracking-wider text-[#e11d74]">
-                      Morning Matches Nearby
-                    </div>
-                    {SAMPLE_PARTNERS.slice(0, 3).map((buddy) => (
-                      <div
-                        key={buddy.name}
-                        className="flex items-center justify-between rounded-xl bg-[#fff5f9] px-3 py-2"
-                      >
-                        <div>
-                          <div className="text-xs font-bold text-[#111115]">{buddy.name}</div>
-                          <div className="text-[10px] text-[#52525b]">
-                            {buddy.modeLabel} • {buddy.slot.split('•')[0]}
-                          </div>
-                        </div>
-                        <span className="rounded-full bg-[#e11d74] px-2.5 py-1 text-[9px] font-bold text-white">
-                          Knock
-                        </span>
-                      </div>
-                    ))}
-                  </div>
-
-                  <div className="mt-3 rounded-2xl bg-[#e11d74] p-3 text-white">
-                    <div className="text-[10px] font-semibold text-white/85">Today’s Streak</div>
-                    <div className="mt-0.5 text-sm font-extrabold">
-                      Never Workout Alone Again
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              {/* Two Joyful AI Lifestyle Cards Beside Phone */}
-              <div className="sm:col-span-6 space-y-4">
-                <div className="overflow-hidden rounded-2xl bg-white">
-                  <img
-                    src="/images/fitknockk/ai-gym-partners.jpg"
-                    alt="Happy Gym Workout Partners"
-                    className="aspect-[16/10] w-full object-cover"
-                  />
-                  <div className="p-3.5">
-                    <div className="text-[10px] font-bold uppercase tracking-wider text-[#e11d74]">
-                      Gym Buddy Match
-                    </div>
-                    <div className="text-xs font-bold text-[#111115]">
-                      Spot, motivate &amp; celebrate every set
-                    </div>
-                  </div>
-                </div>
-
-                <div className="overflow-hidden rounded-2xl bg-white">
-                  <img
-                    src="/images/fitknockk/ai-garden-gupshup.jpg"
-                    alt="Happy Garden Gup-Shup Fitness Partners"
-                    className="aspect-[16/10] w-full object-cover"
-                  />
-                  <div className="p-3.5">
-                    <div className="text-[10px] font-bold uppercase tracking-wider text-[#e11d74]">
-                      Morning Walk &amp; Gup-Shup
-                    </div>
-                    <div className="text-xs font-bold text-[#111115]">
-                      Stretch, laugh &amp; connect in the park
-                    </div>
-                  </div>
-                </div>
-              </div>
+          {/* Quiet Architectural Footer Line */}
+          <div className="mt-14 grid gap-4 border-t border-white/20 pt-7 text-xs text-white/85 sm:grid-cols-3">
+            <div className="flex items-center gap-3">
+              <span className="font-mono text-[11px] font-bold text-[#f472b6]">01</span>
+              <span className="font-semibold uppercase tracking-[0.12em] text-white">Gym Partners</span>
+            </div>
+            <div className="flex items-center gap-3">
+              <span className="font-mono text-[11px] font-bold text-[#f472b6]">02</span>
+              <span className="font-semibold uppercase tracking-[0.12em] text-white">Morning Runs</span>
+            </div>
+            <div className="flex items-center gap-3">
+              <span className="font-mono text-[11px] font-bold text-[#f472b6]">03</span>
+              <span className="font-semibold uppercase tracking-[0.12em] text-white">Garden Walks &amp; Gup-Shup</span>
             </div>
           </div>
         </div>
@@ -472,11 +615,9 @@ export default function FitKnockkDemo() {
             <p className="text-xs font-extrabold tracking-[0.18em] text-[#e11d74] uppercase">
               Every Way You Move
             </p>
-            <h2 className="mt-2 text-3xl font-extrabold tracking-tight text-[#111115] sm:text-4xl lg:text-[2.75rem] leading-[1.08]">
+            <h2 className="mt-2 text-3xl font-black tracking-[-0.025em] text-[#111115] sm:text-4xl lg:text-[2.75rem] leading-[1.08]">
               Gym, Run, Stretch &amp;{' '}
-              <span className="font-serif italic font-normal text-[#e11d74]">
-                Garden Gup-Shup Together.
-              </span>
+              <span className="text-[#e11d74]">Garden Gup-Shup Together.</span>
             </h2>
           </div>
 
@@ -518,7 +659,7 @@ export default function FitKnockkDemo() {
           <div className="lg:col-span-5 flex flex-col justify-between bg-[#fff8fb] p-8 lg:p-10">
             <div className="space-y-6">
               <div>
-                <div className="font-serif italic text-base text-[#e11d74]">
+                <div className="text-xs font-bold uppercase tracking-[0.16em] text-[#e11d74]">
                   {activeMode.tagline}
                 </div>
                 <h3 className="mt-2 text-2xl font-extrabold tracking-tight text-[#111115] sm:text-3xl">
@@ -625,11 +766,9 @@ export default function FitKnockkDemo() {
             <p className="text-xs font-extrabold tracking-[0.16em] text-[#e11d74] uppercase">
               Simple 3-Step Matching
             </p>
-            <h2 className="mt-2 text-3xl font-extrabold tracking-tight text-[#111115] sm:text-4xl">
+            <h2 className="mt-2 text-3xl font-black tracking-[-0.025em] text-[#111115] sm:text-4xl">
               From “Maybe Tomorrow” to{' '}
-              <span className="font-serif italic font-normal text-[#e11d74]">
-                “See You at 6 AM!”
-              </span>
+              <span className="text-[#e11d74]">“See You at 6 AM!”</span>
             </h2>
           </div>
 
@@ -755,67 +894,91 @@ export default function FitKnockkDemo() {
         </div>
       </section>
 
-      {/* Joyful Community Manifesto Band */}
-      <section id="community" className="bg-[#111115] text-white py-20">
-        <div className="mx-auto max-w-[1320px] px-6">
-          <div className="grid gap-12 lg:grid-cols-12 lg:items-center">
-            <div className="lg:col-span-6 space-y-6">
-              <div className="inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-1.5 text-[11px] font-bold uppercase tracking-wider text-[#f472b6]">
-                <Quote className="h-3.5 w-3.5" />
-                <span>Real-Life Consistency</span>
-              </div>
+      {/* Animated Dark Launching Soon Section */}
+      <section
+        id="community"
+        className="relative overflow-hidden bg-[#0c0a0d] text-white py-24 lg:py-32"
+      >
+        <div className="pointer-events-none absolute inset-0" aria-hidden="true">
+          <img
+            src="/images/fitknockk/ai-gym-partners.jpg"
+            alt=""
+            className="animate-fitknockk-kenburns h-full w-full object-cover object-center brightness-[0.42] contrast-110 saturate-[0.95]"
+          />
+          <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(12,10,13,0.78)_0%,rgba(22,8,16,0.36)_50%,rgba(12,10,13,0.78)_100%)]" />
+          <div
+            className="animate-fitknockk-aurora-1 absolute -left-24 -top-20 h-[440px] w-[440px] rounded-full blur-3xl"
+            style={{
+              background:
+                'radial-gradient(circle, rgba(225,29,116,0.26) 0%, rgba(225,29,116,0.05) 55%, transparent 75%)',
+            }}
+          />
+          <div
+            className="animate-fitknockk-aurora-2 absolute -bottom-24 -right-20 h-[480px] w-[480px] rounded-full blur-3xl"
+            style={{
+              background:
+                'radial-gradient(circle, rgba(244,114,182,0.22) 0%, rgba(157,23,77,0.06) 55%, transparent 75%)',
+            }}
+          />
+          <div
+            className="absolute inset-0 opacity-[0.09]"
+            style={{
+              backgroundImage:
+                'radial-gradient(rgba(255,255,255,0.65) 1px, transparent 1px)',
+              backgroundSize: '28px 28px',
+            }}
+          />
+          <span
+            className="animate-fitknockk-mote absolute left-[12%] top-[24%] h-2 w-2 rounded-full bg-[#f472b6]"
+            style={{ animationDelay: '0s' }}
+          />
+          <span
+            className="animate-fitknockk-mote absolute left-[28%] bottom-[22%] h-1.5 w-1.5 rounded-full bg-white/70"
+            style={{ animationDelay: '1.6s', animationDuration: '7s' }}
+          />
+          <span
+            className="animate-fitknockk-mote absolute right-[24%] top-[28%] h-2 w-2 rounded-full bg-[#e11d74]"
+            style={{ animationDelay: '2.8s', animationDuration: '6.5s' }}
+          />
+          <span
+            className="animate-fitknockk-mote absolute right-[11%] bottom-[26%] h-1.5 w-1.5 rounded-full bg-[#f472b6]"
+            style={{ animationDelay: '0.9s', animationDuration: '8s' }}
+          />
+        </div>
 
-              <blockquote className="font-serif text-3xl italic leading-snug text-white sm:text-4xl">
-                “When a friend is waiting at the park gate or gym door at 6 AM, excuses vanish—and
-                fitness becomes your happiest habit.”
-              </blockquote>
+        <div className="relative z-10 mx-auto max-w-[1320px] px-6 text-center space-y-7">
+          <div className="inline-flex items-center gap-2.5 rounded-full bg-white/10 px-4 py-1.5 backdrop-blur-md">
+            <span className="relative flex h-2.5 w-2.5">
+              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#f472b6] opacity-75" />
+              <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-[#e11d74]" />
+            </span>
+            <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#f472b6]">
+              Launching Soon • Winter 2026
+            </span>
+          </div>
 
-              <p className="text-sm leading-relaxed text-white/75">
-                Born to turn solo fitness hesitation into shared winter mornings, stronger habits,
-                and genuine neighborhood friendships—showcasing live at India Startup Safari ’26 &amp;
-                launching nationwide this winter.
-              </p>
+          <div className="flex w-full justify-center select-none py-1 overflow-hidden">
+            <FitKnockkKnockoutWordmark />
+          </div>
 
-              <div className="flex flex-wrap gap-3 pt-1">
-                <button
-                  type="button"
-                  onClick={() => openWaitlist('Founding Winter Member')}
-                  className="inline-flex items-center gap-2 rounded-full bg-[#e11d74] px-6 py-3 text-xs font-bold text-white hover:bg-[#be185d] transition"
-                >
-                  <span>Join the Winter Launch</span>
-                  <ArrowRight className="h-3.5 w-3.5" />
-                </button>
-              </div>
-            </div>
+          <h2 className="mx-auto max-w-3xl text-2xl font-extrabold tracking-tight text-white sm:text-4xl lg:text-[2.6rem] leading-tight">
+            We are excited to launch soon—
+            <span className="text-[#f472b6]"> be a part of our journey.</span>
+          </h2>
 
-            <div className="lg:col-span-6 grid gap-4 sm:grid-cols-2">
-              <div className="overflow-hidden rounded-2xl bg-white/5">
-                <img
-                  src="/images/fitknockk/ai-running-partners.jpg"
-                  alt="Morning Running Buddies"
-                  className="aspect-[16/10] w-full object-cover"
-                />
-                <div className="p-4">
-                  <div className="text-xs font-bold text-[#f472b6]">6:00 AM Winter Runs</div>
-                  <div className="mt-0.5 text-xs text-white/80">
-                    No more hitting snooze on chilly mornings.
-                  </div>
-                </div>
-              </div>
-              <div className="overflow-hidden rounded-2xl bg-white/5">
-                <img
-                  src="/images/fitknockk/ai-exercise-partners.jpg"
-                  alt="Studio Exercise Partners"
-                  className="aspect-[16/10] w-full object-cover"
-                />
-                <div className="p-4">
-                  <div className="text-xs font-bold text-[#f472b6]">Cheer Every Rep</div>
-                  <div className="mt-0.5 text-xs text-white/80">
-                    Shared energy makes every session fly by.
-                  </div>
-                </div>
-              </div>
-            </div>
+          <blockquote className="mx-auto max-w-2xl text-base font-medium italic leading-relaxed text-white/85 sm:text-xl">
+            “Because nobody should ever skip the gym, a morning run, or a garden walk feeling alone.”
+          </blockquote>
+
+          <div className="pt-2">
+            <button
+              type="button"
+              onClick={() => openWaitlist('Founding Winter Member')}
+              className="inline-flex items-center gap-2 rounded-full bg-[#e11d74] px-8 py-3.5 text-xs font-bold uppercase tracking-wider text-white hover:bg-[#be185d] transition"
+            >
+              <span>Join Early Access</span>
+              <ArrowRight className="h-3.5 w-3.5" />
+            </button>
           </div>
         </div>
       </section>
@@ -968,16 +1131,32 @@ export default function FitKnockkDemo() {
         </div>
       </section>
 
-      {/* Spacious Premium Footer */}
-      <footer className="bg-[#111115] text-white">
-        <div className="mx-auto max-w-[1320px] px-6 pt-20 pb-14">
+      {/* Spacious Premium Footer with Animated Dark Backdrop & Knockout Wordmark */}
+      <footer className="relative overflow-hidden bg-[#0c0a0d] text-white">
+        <div className="pointer-events-none absolute inset-0" aria-hidden="true">
+          <div
+            className="animate-fitknockk-aurora-1 absolute -left-24 top-8 h-[360px] w-[360px] rounded-full blur-3xl"
+            style={{
+              background:
+                'radial-gradient(circle, rgba(225,29,116,0.2) 0%, transparent 72%)',
+            }}
+          />
+          <div
+            className="animate-fitknockk-aurora-2 absolute -right-24 bottom-0 h-[420px] w-[420px] rounded-full blur-3xl"
+            style={{
+              background:
+                'radial-gradient(circle, rgba(244,114,182,0.18) 0%, transparent 72%)',
+            }}
+          />
+        </div>
+        <div className="relative z-10 mx-auto max-w-[1320px] px-6 pt-20 pb-14">
           <div className="flex flex-col gap-8 border-b border-white/10 pb-14 lg:flex-row lg:items-center lg:justify-between">
-            <div className="space-y-4 max-w-xl">
-              <div className="inline-flex items-center rounded-2xl bg-white px-5 py-3">
+            <div className="space-y-5 max-w-xl">
+              <div className="inline-flex items-center rounded-2xl bg-white px-6 py-3.5">
                 <img
                   src="/images/fitknockk/logo.png"
-                  alt="FitKnockk"
-                  className="h-12 sm:h-14 w-auto object-contain"
+                  alt="FitKnockk Logo"
+                  className="h-14 w-auto object-contain"
                 />
               </div>
               <p className="text-sm leading-7 text-white/75">
@@ -1111,12 +1290,180 @@ export default function FitKnockkDemo() {
             </div>
           </div>
 
+          {/* Full-Width Footer Knockout Wordmark */}
+          <div className="flex w-full justify-center border-t border-white/10 pt-10 pb-8 text-center select-none overflow-hidden">
+            <FitKnockkKnockoutWordmark />
+          </div>
+
           <div className="flex flex-col items-start justify-between gap-4 border-t border-white/10 pt-8 text-xs text-white/55 sm:flex-row sm:items-center">
             <div>© 2026 FitKnockk. Building Real-Life Fitness Consistency.</div>
             <div>Launching This Winter • Never Workout Alone Again</div>
           </div>
         </div>
       </footer>
+
+      {/* Sticky Bottom WhatsApp Quick Enquiry Widget (Blank Number) */}
+      <div className="fixed bottom-5 right-5 z-40 flex flex-col items-end gap-3">
+        {waOpen && (
+          <div className="w-[min(92vw,370px)] overflow-hidden rounded-2xl border border-[#111115]/10 bg-white">
+            {/* Widget Header */}
+            <div className="flex items-center justify-between bg-[#111115] px-5 py-4 text-white">
+              <div className="flex items-center gap-3">
+                <div className="flex h-9 w-9 items-center justify-center rounded-full bg-[#16a34a] text-white">
+                  <WhatsAppGlyph className="h-4 w-4" />
+                </div>
+                <div>
+                  <div className="text-sm font-bold leading-tight">Quick WhatsApp Enquiry</div>
+                  <div className="text-[11px] text-[#f472b6]">
+                    FitKnockk Winter App Launch
+                  </div>
+                </div>
+              </div>
+              <button
+                type="button"
+                onClick={() => setWaOpen(false)}
+                aria-label="Close WhatsApp enquiry form"
+                className="rounded-lg p-1 text-white/70 hover:bg-white/10 hover:text-white transition"
+              >
+                <X className="h-4 w-4" />
+              </button>
+            </div>
+
+            {waLastUrl ? (
+              <div className="p-6 text-center space-y-4">
+                <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-[#dcfce7] text-[#15803d]">
+                  <WhatsAppGlyph className="h-6 w-6" />
+                </div>
+                <div className="space-y-1">
+                  <h4 className="text-base font-extrabold text-[#111115]">
+                    Ready to Send on WhatsApp
+                  </h4>
+                  <p className="text-xs leading-relaxed text-[#52525b]">
+                    Your enquiry for <strong className="text-[#e11d74]">{waActivity}</strong> is
+                    formatted and ready to send via WhatsApp.
+                  </p>
+                </div>
+                <div className="flex flex-col gap-2">
+                  <a
+                    href={waLastUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#16a34a] py-3 text-xs font-bold text-white hover:bg-[#15803d] transition"
+                  >
+                    <WhatsAppGlyph className="h-4 w-4" />
+                    <span>Open WhatsApp Chat</span>
+                  </a>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setWaLastUrl('');
+                      setWaNotes('');
+                    }}
+                    className="rounded-full bg-[#fdf2f7] py-2 text-xs font-bold text-[#e11d74]"
+                  >
+                    Edit or Send New Enquiry
+                  </button>
+                </div>
+              </div>
+            ) : (
+              <form onSubmit={handleWhatsAppSubmit} className="p-5 space-y-3">
+                <div className="flex flex-wrap gap-1.5">
+                  {[
+                    'Gym Partners',
+                    'Morning Run',
+                    'Exercise & Yoga',
+                    'Garden Gup-Shup',
+                    'Early App Access',
+                  ].map((preset) => (
+                    <button
+                      key={preset}
+                      type="button"
+                      onClick={() => setWaActivity(preset)}
+                      className={`rounded-full px-2.5 py-1 text-[10px] font-bold transition ${
+                        waActivity === preset
+                          ? 'bg-[#e11d74] text-white'
+                          : 'bg-[#fdf2f7] text-[#3f3f46] hover:bg-[#fce7f3]'
+                      }`}
+                    >
+                      {preset}
+                    </button>
+                  ))}
+                </div>
+
+                <div className="grid grid-cols-2 gap-2.5">
+                  <input
+                    required
+                    value={waName}
+                    onChange={(e) => setWaName(e.target.value)}
+                    placeholder="Your Name *"
+                    className="w-full rounded-xl bg-[#fdf2f7] px-3 py-2.5 text-xs text-[#111115] placeholder:text-[#71717a] focus:bg-[#fff5f9] focus:outline-none focus:ring-2 focus:ring-[#e11d74]/30"
+                  />
+                  <input
+                    required
+                    value={waContact}
+                    onChange={(e) => setWaContact(e.target.value)}
+                    placeholder="Your Contact *"
+                    className="w-full rounded-xl bg-[#fdf2f7] px-3 py-2.5 text-xs text-[#111115] placeholder:text-[#71717a] focus:bg-[#fff5f9] focus:outline-none focus:ring-2 focus:ring-[#e11d74]/30"
+                  />
+                </div>
+
+                <input
+                  required
+                  value={waActivity}
+                  onChange={(e) => setWaActivity(e.target.value)}
+                  placeholder="Preferred Partner Activity *"
+                  className="w-full rounded-xl bg-[#fdf2f7] px-3 py-2.5 text-xs text-[#111115] placeholder:text-[#71717a] focus:bg-[#fff5f9] focus:outline-none focus:ring-2 focus:ring-[#e11d74]/30"
+                />
+
+                <input
+                  required
+                  value={waCity}
+                  onChange={(e) => setWaCity(e.target.value)}
+                  placeholder="City & Preferred Time (e.g. 6:30 AM) *"
+                  className="w-full rounded-xl bg-[#fdf2f7] px-3 py-2.5 text-xs text-[#111115] placeholder:text-[#71717a] focus:bg-[#fff5f9] focus:outline-none focus:ring-2 focus:ring-[#e11d74]/30"
+                />
+
+                <textarea
+                  rows={2}
+                  value={waNotes}
+                  onChange={(e) => setWaNotes(e.target.value)}
+                  placeholder="Share your fitness goal or questions..."
+                  className="w-full rounded-xl bg-[#fdf2f7] px-3 py-2.5 text-xs text-[#111115] placeholder:text-[#71717a] focus:bg-[#fff5f9] focus:outline-none focus:ring-2 focus:ring-[#e11d74]/30"
+                />
+
+                <button
+                  type="submit"
+                  className="flex w-full items-center justify-center gap-2 rounded-full bg-[#16a34a] py-3 text-xs font-bold text-white transition hover:bg-[#15803d]"
+                >
+                  <WhatsAppGlyph className="h-4 w-4" />
+                  <span>Send Enquiry on WhatsApp</span>
+                  <ArrowRight className="h-3.5 w-3.5" />
+                </button>
+              </form>
+            )}
+          </div>
+        )}
+
+        <button
+          type="button"
+          onClick={handleOpenWhatsAppWidget}
+          aria-expanded={waOpen}
+          className="group inline-flex items-center gap-3 rounded-full bg-[#111115] py-2 pl-2.5 pr-4 text-white transition hover:bg-[#e11d74]"
+        >
+          <span className="relative flex h-9 w-9 items-center justify-center rounded-full bg-[#16a34a] text-white">
+            <WhatsAppGlyph className="h-4 w-4" />
+            <span className="absolute -top-0.5 -right-0.5 h-2.5 w-2.5 rounded-full border-2 border-[#111115] bg-[#f472b6]" />
+          </span>
+          <span className="text-left">
+            <span className="block text-[10px] font-semibold uppercase tracking-wider text-[#f472b6] group-hover:text-white">
+              WhatsApp Desk
+            </span>
+            <span className="block text-xs font-bold leading-tight text-white">
+              {waOpen ? 'Close Enquiry' : 'Quick Enquiry'}
+            </span>
+          </span>
+        </button>
+      </div>
 
       {/* Early Access Waitlist Modal */}
       {waitlistOpen && (

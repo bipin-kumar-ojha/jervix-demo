@@ -586,11 +586,10 @@ export default function VimalInnovativeDemo() {
               <button
                 type="button"
                 onClick={() => setNavModelsOpen((prev) => !prev)}
-                className={`inline-flex items-center gap-1.5 rounded-full px-4 py-1.5 text-xs font-bold transition ${
-                  navModelsOpen
+                className={`inline-flex items-center gap-1.5 rounded-full px-4 py-1.5 text-xs font-bold transition ${navModelsOpen
                     ? 'bg-[#072a33] text-white'
                     : 'text-[#072a33] hover:bg-white hover:text-[#0891b2]'
-                }`}
+                  }`}
               >
                 <span>Showroom Editions</span>
                 <ChevronDown
@@ -849,11 +848,10 @@ export default function VimalInnovativeDemo() {
                   key={ed.id}
                   type="button"
                   onClick={() => setActiveEditionId(ed.id)}
-                  className={`rounded-full px-4 py-2 text-xs font-bold tracking-wide transition ${
-                    active
+                  className={`rounded-full px-4 py-2 text-xs font-bold tracking-wide transition ${active
                       ? 'bg-[#06242c] text-white'
                       : 'text-[#516d75] hover:bg-white hover:text-[#072a33]'
-                  }`}
+                    }`}
                 >
                   <span className={`font-mono mr-1.5 ${active ? 'text-[#5eead4]' : 'text-[#0891b2]'}`}>
                     {ed.code}
@@ -951,11 +949,10 @@ export default function VimalInnovativeDemo() {
                 onKeyDown={(e) => {
                   if (e.key === 'Enter' || e.key === ' ') setActiveEditionId(ed.id);
                 }}
-                className={`group cursor-pointer overflow-hidden rounded-2xl transition ${
-                  active
+                className={`group cursor-pointer overflow-hidden rounded-2xl transition ${active
                     ? 'bg-[#06242c] text-white'
                     : 'bg-[#f4fbfb] text-[#072a33] hover:bg-[#e7f6f8]'
-                }`}
+                  }`}
               >
                 <div className="aspect-[16/10] w-full overflow-hidden bg-[#e7f5f7]">
                   <img
@@ -1207,11 +1204,10 @@ export default function VimalInnovativeDemo() {
                     key={q.number}
                     type="button"
                     onClick={() => setActiveQuoteIdx(idx)}
-                    className={`w-full rounded-2xl p-6 text-left transition ${
-                      active
+                    className={`w-full rounded-2xl p-6 text-left transition ${active
                         ? 'bg-white/[0.12]'
                         : 'bg-white/[0.04] hover:bg-white/[0.08]'
-                    }`}
+                      }`}
                   >
                     <div className="flex items-center justify-between">
                       <span className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#5eead4]">
@@ -1260,11 +1256,10 @@ export default function VimalInnovativeDemo() {
                 key={brand.id}
                 type="button"
                 onClick={() => handleSelectBrand(brand)}
-                className={`rounded-full px-4 py-2 text-xs font-semibold transition ${
-                  active
+                className={`rounded-full px-4 py-2 text-xs font-semibold transition ${active
                     ? 'bg-[#0891b2] text-white'
                     : 'bg-[#f4fbfb] text-[#35555e] hover:bg-[#e2f5f7] hover:text-[#072a33]'
-                }`}
+                  }`}
               >
                 {brand.name}
               </button>
@@ -1311,11 +1306,10 @@ export default function VimalInnovativeDemo() {
                     key={model}
                     type="button"
                     onClick={() => setSelectedModel(model)}
-                    className={`rounded-xl px-4 py-2 text-xs font-semibold transition ${
-                      selectedModel === model
+                    className={`rounded-xl px-4 py-2 text-xs font-semibold transition ${selectedModel === model
                         ? 'bg-[#0891b2] text-white'
                         : 'bg-white text-[#35555e] hover:bg-[#d8f1f4] hover:text-[#072a33]'
-                    }`}
+                      }`}
                   >
                     {model}
                   </button>
@@ -1494,9 +1488,8 @@ export default function VimalInnovativeDemo() {
                   >
                     <span className="text-sm font-bold text-[#072a33] sm:text-base">{item.q}</span>
                     <ChevronDown
-                      className={`h-4 w-4 shrink-0 text-[#0891b2] transition-transform ${
-                        open ? 'rotate-180' : ''
-                      }`}
+                      className={`h-4 w-4 shrink-0 text-[#0891b2] transition-transform ${open ? 'rotate-180' : ''
+                        }`}
                     />
                   </button>
                   {open && (
@@ -1953,11 +1946,10 @@ export default function VimalInnovativeDemo() {
                       key={preset}
                       type="button"
                       onClick={() => setWaVehicle(preset)}
-                      className={`rounded-full border px-2.5 py-1 text-[10px] font-semibold transition ${
-                        waVehicle === preset
+                      className={`rounded-full border px-2.5 py-1 text-[10px] font-semibold transition ${waVehicle === preset
                           ? 'border-[#0891b2] bg-[#0891b2] text-white'
                           : 'border-[#072a33]/12 bg-[#f4fbfb] text-[#35555e] hover:border-[#0891b2]'
-                      }`}
+                        }`}
                     >
                       {preset}
                     </button>
