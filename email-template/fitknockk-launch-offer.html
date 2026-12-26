@@ -75,14 +75,25 @@
     }
 
     .fk-wordmark-text {
-      -webkit-background-clip: text;
-      background-clip: text;
       color: #f472b6;
-      -webkit-text-fill-color: transparent;
-      -webkit-text-stroke: 1px rgba(255, 255, 255, 0.36);
       display: inline-block;
-      transform: scaleX(1.08) skewX(-4deg);
-      transform-origin: left center;
+    }
+
+    @supports ((-webkit-background-clip: text) or (background-clip: text)) and ((-webkit-mask-image: url("")) or (mask-image: url(""))) {
+      .fk-wordmark-text {
+        -webkit-background-clip: text;
+        background-clip: text;
+        -webkit-text-fill-color: transparent;
+        -webkit-text-stroke: 1px rgba(255, 255, 255, 0.36);
+        transform: scaleX(1.08) skewX(-4deg);
+        transform-origin: left center;
+      }
+      .fk-f-img-fallback {
+        display: none !important;
+      }
+      .fk-f-animated {
+        display: block !important;
+      }
     }
 
     .fk-f-mask {
@@ -94,15 +105,6 @@
       mask-repeat: no-repeat;
       -webkit-mask-position: center;
       mask-position: center;
-    }
-
-    @supports (-webkit-mask-image: url("")) or (mask-image: url("")) {
-      .fk-f-img-fallback {
-        display: none !important;
-      }
-      .fk-f-animated {
-        display: block !important;
-      }
     }
 
     .fk-pulse-dot {
@@ -139,12 +141,12 @@
       }
       .fk-f-img-fallback,
       .fk-f-animated {
-        width: 52px !important;
-        height: 42px !important;
+        width: 44px !important;
+        height: 35px !important;
       }
       .fk-knockout-text {
-        font-size: 30px !important;
-        letter-spacing: 3px !important;
+        font-size: 24px !important;
+        letter-spacing: 2px !important;
       }
     }
   </style>
