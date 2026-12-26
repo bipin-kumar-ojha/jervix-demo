@@ -8,15 +8,49 @@
  */
 export const CLIENTS = [
   {
+    slug: 'fitknockk',
+    clientName: 'FitKnockk',
+    tagline:
+      'Find your real-life gym, running, exercise & garden gup-shup partner—launching this winter.',
+    industry: 'Fitness & Social App',
+    status: 'Winter Launch (10 Days)',
+    updatedAt: 'Dec 2026',
+    badgeClass: 'bg-[#fdf2f7] text-[#be185d] border-[#e11d74]/25',
+    previewTheme: 'pink',
+    deliverables: ['App Launch Home Page', '4 Partner Modes', 'Early-Access Waitlist'],
+    metrics: [
+      { label: 'Launch Window', value: '10 Days' },
+      { label: 'Partner Modes', value: '4 Activities' },
+    ],
+    summary:
+      'Vibrant rose-pink and charcoal winter launch page for FitKnockk featuring live app mockup, partner activity showcase, and waitlist registration.',
+  },
+  {
+    slug: 'vimal-innovative',
+    clientName: 'Vimal Innovative',
+    tagline:
+      'Turning disability into mobility — custom DivyaRath side-wheel two-wheeler kits & mobility aids.',
+    industry: 'Mobility & MedTech',
+    status: 'Client Redesign',
+    updatedAt: 'Dec 2026',
+    badgeClass: 'bg-[#eef9fa] text-[#0e7490] border-[#0891b2]/25',
+    previewTheme: 'orange',
+    deliverables: ['Redesigned Home Page', '9-Brand DivyaRath Finder', 'Fitment Quote Flow'],
+    metrics: [
+      { label: 'Fitment Designs', value: '50+ Models' },
+      { label: 'Pan-India Reach', value: '7,500+ Riders' },
+    ],
+    summary:
+      'Modern redesign of vimalinnovative.in featuring an interactive 9-brand DivyaRath model compatibility finder, real product photography, and instant fitment quote flow.',
+  },
+  {
     slug: 'veloce-pay',
     clientName: 'Veloce Pay',
     tagline: 'Global B2B treasury & instant multi-currency settlement platform.',
     industry: 'FinTech',
     status: 'Live Demo',
     updatedAt: 'Dec 2026',
-    accentFrom: 'from-emerald-400',
-    accentTo: 'to-cyan-400',
-    badgeClass: 'bg-emerald-500/10 text-emerald-300 border-emerald-500/25',
+    badgeClass: 'bg-emerald-50 text-emerald-800 border-emerald-200',
     previewTheme: 'emerald',
     deliverables: ['Landing Page', 'Yield & FX Calculator', 'Onboarding Flow'],
     metrics: [
@@ -33,9 +67,7 @@ export const CLIENTS = [
     industry: 'Healthcare',
     status: 'Interactive Prototype',
     updatedAt: 'Dec 2026',
-    accentFrom: 'from-amber-300',
-    accentTo: 'to-rose-300',
-    badgeClass: 'bg-amber-500/10 text-amber-300 border-amber-500/25',
+    badgeClass: 'bg-amber-50 text-amber-800 border-amber-200',
     previewTheme: 'amber',
     deliverables: ['Editorial Landing', 'Appointment Scheduler', 'Care Pathways'],
     metrics: [
@@ -52,9 +84,7 @@ export const CLIENTS = [
     industry: 'Luxury Retail',
     status: 'Live Demo',
     updatedAt: 'Dec 2026',
-    accentFrom: 'from-indigo-400',
-    accentTo: 'to-violet-400',
-    badgeClass: 'bg-indigo-500/10 text-indigo-300 border-indigo-500/25',
+    badgeClass: 'bg-[#f8fafd] text-[#0a2540] border-[#0a2540]/15',
     previewTheme: 'indigo',
     deliverables: ['Flagship Storefront', 'Finish Configurator', 'Slide-Over Bag'],
     metrics: [

@@ -9,6 +9,8 @@ export default function App() {
       <Routes>
         <Route path="/" element={<LandingPage />} />
         <Route path="/demos/:slug" element={<DemoPage />} />
+        <Route path="/vimal-innovative" element={<Navigate to="/demos/vimal-innovative" replace />} />
+        <Route path="/fitknockk" element={<Navigate to="/demos/fitknockk" replace />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
     </BrowserRouter>

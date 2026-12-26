@@ -36,6 +36,51 @@ const ARCHITECTURE_SNIPPET = `// 1. Add your component in src/demos/AcmeDemo.jsx
   deliverables: ['Landing Page', 'Pricing Matrix'],
 }`;
 
+const CAPABILITY_ROWS = [
+  {
+    kicker: 'Architecture',
+    title: 'Isolated Client Routes',
+    desc: 'Every client engagement receives an independent /demos/:slug route with its own brand typography, layout structure, and interactive state.',
+    icon: Layers,
+    actionLabel: 'View Active Demos',
+    href: '#demos',
+  },
+  {
+    kicker: 'Presentation',
+    title: 'Responsive Device Preview',
+    desc: 'Switch cleanly between Desktop, Tablet, and Mobile viewports inside any demo page using the collapsible Jervix Demo Bar.',
+    icon: MonitorSmartphone,
+    actionLabel: 'See Workflow',
+    href: '#process',
+  },
+  {
+    kicker: 'Velocity',
+    title: 'Instant Client Drafts',
+    desc: 'Create a new client preview page directly from this hub in seconds, or register a custom React module in src/demos/ for full bespoke builds.',
+    icon: Sparkles,
+    actionLabel: 'Add a Demo',
+    href: '#architecture',
+  },
+];
+
+const WORKFLOW_STEPS = [
+  {
+    step: '01',
+    title: 'Requirement & Brand Audit',
+    desc: 'We review the client’s existing website, brand palette, product catalog, and conversion bottlenecks before writing code.',
+  },
+  {
+    step: '02',
+    title: 'Structured React Implementation',
+    desc: 'We build a clean, accessible, responsive demo page under src/demos/ tailored to the client’s domain and user journeys.',
+  },
+  {
+    step: '03',
+    title: 'Shareable Pitch URL',
+    desc: 'Present live at /demos/:slug with one-click link copying and instant switching across all active client demos.',
+  },
+];
+
 export default function LandingPage() {
   const navigate = useNavigate();
   const [clients, setClients] = useState(() => getAllClients());
@@ -50,7 +95,9 @@ export default function LandingPage() {
   const [draftName, setDraftName] = useState('');
   const [draftIndustry, setDraftIndustry] = useState('SaaS');
   const [draftTagline, setDraftTagline] = useState('');
-  const [draftDeliverables, setDraftDeliverables] = useState('Landing Page, Interactive Calculator, Client Portal');
+  const [draftDeliverables, setDraftDeliverables] = useState(
+    'Landing Page, Interactive Calculator, Client Portal'
+  );
 
   const industries = useMemo(
     () => ['All', ...new Set(clients.map((c) => c.industry))],
@@ -106,9 +153,7 @@ export default function LandingPage() {
       industry: draftIndustry.trim() || 'SaaS',
       status: 'Custom Draft',
       updatedAt: 'Just now',
-      accentFrom: 'from-indigo-400',
-      accentTo: 'to-cyan-400',
-      badgeClass: 'bg-indigo-500/10 text-indigo-300 border-indigo-500/25',
+      badgeClass: 'bg-[#eff6ff] text-[#1a66cc] border-[#2f80ed]/25',
       previewTheme: 'indigo',
       deliverables: draftDeliverables
         .split(',')
@@ -136,33 +181,52 @@ export default function LandingPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#09090B] text-zinc-100">
-      {/* Top Navbar */}
-      <header className="sticky top-0 z-40 border-b border-white/10 bg-[#09090B]/80 backdrop-blur-xl">
-        <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4">
-          <Link to="/" className="flex items-center gap-2.5">
-            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-indigo-500 via-violet-500 to-cyan-400 text-sm font-extrabold text-white shadow-lg shadow-indigo-500/20">
-              J
-            </div>
-            <div>
-              <span className="text-base font-bold tracking-tight text-white">Jervix</span>
-              <span className="ml-2 hidden rounded-full border border-white/10 bg-white/5 px-2 py-0.5 text-[10px] font-medium text-zinc-400 sm:inline">
-                Demo Studio
-              </span>
-            </div>
-          </Link>
+    <div className="min-h-screen bg-white text-[#0a2540]">
+      {/* Sticky Header matching jervix.com */}
+      <header className="sticky top-0 z-40 border-b border-[#0a2540]/10 bg-white/95 backdrop-blur-md">
+        <div className="mx-auto flex max-w-[1320px] items-center justify-between px-6 py-4">
+          <div className="flex items-center gap-3">
+            <Link to="/" className="flex items-center">
+              <img
+                src="/images/jervix/logo.png"
+                alt="Jervix Technologies"
+                className="h-7 w-auto object-contain"
+              />
+            </Link>
+            <span className="hidden rounded-full border border-[#0a2540]/12 bg-[#f5f9ff] px-2.5 py-0.5 text-[11px] font-semibold text-[#0a2540] sm:inline-block">
+              Client Demo Hub
+            </span>
+          </div>
 
-          <nav className="hidden items-center gap-8 text-sm text-zinc-400 md:flex">
-            <a href="#demos" className="hover:text-white transition">Client Demos</a>
-            <a href="#workflow" className="hover:text-white transition">Capabilities</a>
-            <a href="#architecture" className="hover:text-white transition">Add a Demo</a>
+          <nav className="hidden items-center gap-8 text-sm font-medium text-[#425466] md:flex">
+            <a href="#demos" className="hover:text-[#0a2540] transition">
+              Client Demos
+            </a>
+            <a href="#capabilities" className="hover:text-[#0a2540] transition">
+              Capabilities
+            </a>
+            <a href="#process" className="hover:text-[#0a2540] transition">
+              Workflow
+            </a>
+            <a href="#architecture" className="hover:text-[#0a2540] transition">
+              Add a Demo
+            </a>
           </nav>
 
           <div className="flex items-center gap-2.5">
+            <a
+              href="https://www.jervix.com/"
+              target="_blank"
+              rel="noreferrer"
+              className="hidden rounded-full border border-[#0a2540]/15 bg-white px-4 py-2 text-xs font-semibold text-[#0a2540] transition hover:border-[#2f80ed] sm:inline-flex items-center gap-1"
+            >
+              <span>jervix.com</span>
+              <ArrowUpRight className="h-3.5 w-3.5 text-[#2f80ed]" />
+            </a>
             <button
               type="button"
               onClick={() => setModalOpen(true)}
-              className="inline-flex items-center gap-1.5 rounded-xl bg-white px-4 py-2 text-xs font-semibold text-zinc-950 transition hover:bg-zinc-200"
+              className="inline-flex items-center gap-1.5 rounded-full bg-[#0a2540] px-4 py-2 text-xs font-semibold text-white transition hover:bg-[#2f80ed]"
             >
               <Plus className="h-3.5 w-3.5" />
               <span>New Client Demo</span>
@@ -171,87 +235,63 @@ export default function LandingPage() {
         </div>
       </header>
 
-      {/* Hero Section */}
-      <section className="relative overflow-hidden border-b border-white/10 bg-grid-subtle">
-        <div className="pointer-events-none absolute -top-36 left-1/4 h-[420px] w-[620px] rounded-full bg-indigo-600/15 blur-[130px]" />
-        <div className="pointer-events-none absolute -bottom-32 right-1/4 h-[340px] w-[460px] rounded-full bg-cyan-500/10 blur-[120px]" />
-
-        <div className="relative mx-auto grid max-w-7xl gap-12 px-6 py-20 lg:grid-cols-12 lg:items-center lg:py-24">
+      {/* Structured Hero Section matching jervix.com (#f5f9ff) */}
+      <section className="border-b border-[#0a2540]/10 bg-[#f5f9ff]">
+        <div className="mx-auto grid max-w-[1320px] gap-12 px-6 py-16 lg:grid-cols-12 lg:items-center lg:py-20">
           <div className="lg:col-span-6 space-y-6">
-            <div className="inline-flex items-center gap-2 rounded-full border border-indigo-400/25 bg-indigo-500/10 px-3.5 py-1 text-xs font-medium text-indigo-300">
-              <Sparkles className="h-3.5 w-3.5" />
-              <span>Multi-Client Interactive Showcase</span>
-            </div>
+            <span className="inline-flex items-center gap-2 rounded-full border border-[#0a2540]/12 bg-white px-3.5 py-1.5 text-xs font-semibold text-[#0a2540]">
+              <span className="h-2 w-2 rounded-full bg-[#2f80ed]" />
+              <span>Jervix Technologies • Demo Engineering</span>
+            </span>
 
-            <h1 className="text-4xl font-extrabold tracking-tight text-white sm:text-5xl lg:text-6xl leading-[1.06]">
-              Client Demos,{' '}
-              <span className="font-serif italic font-normal text-indigo-300">
-                Engineered
-              </span>{' '}
-              to Win the Room.
+            <h1 className="text-4xl font-extrabold tracking-tight text-[#0a2540] sm:text-5xl lg:text-[3.4rem] leading-[1.06]">
+              Client Demo Systems{' '}
+              <span className="text-[#2f80ed]">Built to Scale</span>
             </h1>
 
-            <p className="max-w-xl text-base leading-relaxed text-zinc-400 sm:text-lg">
-              Welcome to the <strong className="font-semibold text-zinc-200">Jervix Demo Hub</strong>.
-              Every client pitch gets its own bespoke, interactive React experience at a dedicated{' '}
-              <code className="rounded bg-white/10 px-1.5 py-0.5 font-mono text-xs text-indigo-300">
-                /demos/:client
+            <p className="max-w-xl text-base leading-relaxed text-[#425466] sm:text-lg">
+              We design and engineer custom client demo pages, web apps, and SaaS prototypes for
+              live walkthroughs—each hosted cleanly on its own{' '}
+              <code className="rounded border border-[#0a2540]/10 bg-white px-1.5 py-0.5 font-mono text-xs text-[#0a2540]">
+                /demos/:slug
               </code>{' '}
-              route—complete with live responsive previews and zero-friction switching.
+              route.
             </p>
 
-            <div className="flex flex-wrap items-center gap-3 pt-2">
+            <div className="flex flex-wrap items-center gap-3 pt-1">
               <a
                 href="#demos"
-                className="inline-flex items-center gap-2 rounded-xl bg-indigo-500 px-5 py-3 text-sm font-semibold text-white shadow-lg shadow-indigo-500/25 transition hover:bg-indigo-400"
+                className="inline-flex items-center gap-2 rounded-full bg-[#0a2540] px-6 py-3 text-sm font-semibold text-white transition hover:bg-[#2f80ed]"
               >
-                <span>Browse Client Demos</span>
+                <span>Explore Client Demos</span>
                 <ArrowRight className="h-4 w-4" />
               </a>
               <button
                 type="button"
                 onClick={() => setModalOpen(true)}
-                className="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-white/5 px-5 py-3 text-sm font-medium text-zinc-100 transition hover:bg-white/10"
+                className="inline-flex items-center gap-2 rounded-full border border-[#0a2540]/15 bg-white px-6 py-3 text-sm font-semibold text-[#0a2540] transition hover:border-[#2f80ed]"
               >
-                <Plus className="h-4 w-4" />
+                <Plus className="h-4 w-4 text-[#2f80ed]" />
                 <span>Create Client Page</span>
               </button>
             </div>
-
-            {/* Live Hub Stats */}
-            <div className="grid grid-cols-3 gap-4 border-t border-white/10 pt-6">
-              <div>
-                <div className="text-2xl font-bold text-white">{clients.length}</div>
-                <div className="text-xs text-zinc-400">Active Client Demos</div>
-              </div>
-              <div>
-                <div className="text-2xl font-bold text-white">{industries.length - 1}</div>
-                <div className="text-xs text-zinc-400">Industry Verticals</div>
-              </div>
-              <div>
-                <div className="text-2xl font-bold text-white">1-Click</div>
-                <div className="text-xs text-zinc-400">Device &amp; Link Sharing</div>
-              </div>
-            </div>
           </div>
 
-          {/* Interactive Hero Preview Switcher */}
+          {/* Flat Bordered Demo Preview Panel */}
           <div className="lg:col-span-6">
-            <div className="rounded-3xl border border-white/15 bg-zinc-950/90 p-5 shadow-[0_25px_80px_rgba(0,0,0,0.65)] backdrop-blur-xl">
-              <div className="mb-4 flex items-center justify-between gap-2">
-                <div className="flex items-center gap-1.5">
-                  <span className="h-2.5 w-2.5 rounded-full bg-rose-500/80" />
-                  <span className="h-2.5 w-2.5 rounded-full bg-amber-400/80" />
-                  <span className="h-2.5 w-2.5 rounded-full bg-emerald-400/80" />
-                  <span className="ml-2 rounded-md bg-white/5 px-2.5 py-0.5 font-mono text-[11px] text-zinc-400">
-                    jervix.app/demos/{activeHeroClient?.slug}
+            <div className="rounded-xl border border-[#0a2540]/12 bg-white p-5">
+              <div className="mb-4 flex items-center justify-between gap-2 border-b border-[#0a2540]/10 pb-3">
+                <div className="flex items-center gap-2">
+                  <span className="h-2 w-2 rounded-full bg-[#2f80ed]" />
+                  <span className="font-mono text-xs font-medium text-[#52657a]">
+                    /demos/{activeHeroClient?.slug}
                   </span>
                 </div>
                 <Link
                   to={`/demos/${activeHeroClient?.slug}`}
-                  className="inline-flex items-center gap-1 text-xs font-medium text-indigo-300 hover:text-indigo-200"
+                  className="inline-flex items-center gap-1 text-xs font-semibold text-[#2f80ed] hover:text-[#1a66cc]"
                 >
-                  <span>Open Fullscreen</span>
+                  <span>Open Demo</span>
                   <ArrowUpRight className="h-3.5 w-3.5" />
                 </Link>
               </div>
@@ -270,10 +310,10 @@ export default function LandingPage() {
                       key={client.slug}
                       type="button"
                       onClick={() => setFeaturedIndex(idx)}
-                      className={`rounded-lg px-3 py-1.5 text-xs font-medium transition ${
+                      className={`rounded-md px-3 py-1.5 text-xs font-semibold transition ${
                         idx === featuredIndex
-                          ? 'bg-white text-zinc-950'
-                          : 'border border-white/10 bg-white/5 text-zinc-400 hover:text-white'
+                          ? 'bg-[#0a2540] text-white'
+                          : 'border border-[#0a2540]/12 bg-[#f8fafd] text-[#425466] hover:border-[#2f80ed] hover:text-[#0a2540]'
                       }`}
                     >
                       {client.clientName}
@@ -282,7 +322,7 @@ export default function LandingPage() {
                 </div>
                 <Link
                   to={`/demos/${activeHeroClient?.slug}`}
-                  className="inline-flex items-center gap-1.5 rounded-lg bg-indigo-500/20 px-3 py-1.5 text-xs font-semibold text-indigo-300 hover:bg-indigo-500/30"
+                  className="inline-flex items-center gap-1.5 rounded-md bg-[#eff6ff] px-3 py-1.5 text-xs font-semibold text-[#1a66cc] hover:bg-[#2f80ed] hover:text-white transition"
                 >
                   <span>Launch</span>
                   <ArrowRight className="h-3.5 w-3.5" />
@@ -293,31 +333,53 @@ export default function LandingPage() {
         </div>
       </section>
 
-      {/* Client Demos Directory */}
-      <section id="demos" className="mx-auto max-w-7xl px-6 py-20">
-        <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
-          <div>
-            <div className="text-xs font-semibold tracking-wider text-indigo-400 uppercase">
-              Client Showcase Directory
+      {/* Stats Band matching jervix.com .stats-band */}
+      <section className="border-b border-[#0a2540]/10 bg-white">
+        <div className="mx-auto grid max-w-[1320px] grid-cols-2 divide-y divide-[#0a2540]/10 md:grid-cols-4 md:divide-x md:divide-y-0">
+          {[
+            { value: String(clients.length).padStart(2, '0'), label: 'Active Client Demos' },
+            { value: String(industries.length - 1).padStart(2, '0'), label: 'Industry Verticals' },
+            { value: '100%', label: 'Dedicated /demos/:slug Routes' },
+            { value: '3 Modes', label: 'Desktop, Tablet & Mobile Preview' },
+          ].map((item) => (
+            <div key={item.label} className="px-6 py-6">
+              <div className="text-2xl font-extrabold tracking-tight text-[#0a2540]">
+                {item.value}
+              </div>
+              <div className="mt-1 text-xs font-medium text-[#52657a]">{item.label}</div>
             </div>
-            <h2 className="mt-2 text-3xl font-bold tracking-tight text-white sm:text-4xl">
-              Explore Active Client Demo Pages
+          ))}
+        </div>
+      </section>
+
+      {/* Client Demos Directory */}
+      <section id="demos" className="mx-auto max-w-[1320px] px-6 py-16 lg:py-20">
+        <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+          <div className="max-w-2xl">
+            <p className="text-xs font-extrabold tracking-[0.16em] text-[#2f80ed] uppercase">
+              Client Demos
+            </p>
+            <h2 className="mt-2 text-3xl font-extrabold tracking-tight text-[#0a2540] sm:text-4xl">
+              Active client pages built for{' '}
+              <span className="font-serif italic font-normal text-[#2f80ed]">
+                live walkthroughs.
+              </span>
             </h2>
-            <p className="mt-2 max-w-2xl text-sm text-zinc-400">
-              Select any client experience below to launch its dedicated interactive page, test
-              mobile/tablet breakpoints, or copy a direct presentation link.
+            <p className="mt-2 text-sm leading-relaxed text-[#425466]">
+              Select any client below to open its dedicated route, inspect responsive breakpoints,
+              or copy a direct presentation URL.
             </p>
           </div>
 
           {/* Search Input */}
           <div className="relative w-full md:w-72">
-            <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-zinc-500" />
+            <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#52657a]" />
             <input
               type="text"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Search client or industry..."
-              className="w-full rounded-xl border border-white/10 bg-white/[0.04] py-2.5 pl-10 pr-4 text-sm text-white placeholder:text-zinc-500 focus:border-indigo-400 focus:outline-none"
+              className="w-full rounded-lg border border-[#0a2540]/15 bg-[#f8fafd] py-2.5 pl-10 pr-4 text-sm text-[#0a2540] placeholder:text-[#52657a] focus:border-[#2f80ed] focus:bg-white focus:outline-none"
             />
           </div>
         </div>
@@ -329,10 +391,10 @@ export default function LandingPage() {
               key={ind}
               type="button"
               onClick={() => setSelectedIndustry(ind)}
-              className={`rounded-full px-4 py-1.5 text-xs font-medium transition ${
+              className={`rounded-full px-4 py-1.5 text-xs font-semibold transition ${
                 selectedIndustry === ind
-                  ? 'bg-white text-zinc-950'
-                  : 'border border-white/10 bg-white/[0.03] text-zinc-400 hover:border-white/25 hover:text-white'
+                  ? 'bg-[#0a2540] text-white'
+                  : 'border border-[#0a2540]/12 bg-white text-[#425466] hover:border-[#2f80ed] hover:text-[#0a2540]'
               }`}
             >
               {ind}
@@ -340,17 +402,17 @@ export default function LandingPage() {
           ))}
         </div>
 
-        {/* Cards Grid */}
+        {/* Flat Bordered Cards Grid */}
         {filteredClients.length === 0 ? (
-          <div className="mt-10 rounded-2xl border border-dashed border-white/15 bg-white/[0.02] p-12 text-center">
-            <p className="text-sm text-zinc-400">No client demos match your filter.</p>
+          <div className="mt-10 rounded-lg border border-dashed border-[#0a2540]/20 bg-[#f8fafd] p-12 text-center">
+            <p className="text-sm text-[#425466]">No client demos match your current filter.</p>
             <button
               type="button"
               onClick={() => {
                 setSearch('');
                 setSelectedIndustry('All');
               }}
-              className="mt-3 text-xs font-semibold text-indigo-300 hover:underline"
+              className="mt-3 text-xs font-semibold text-[#2f80ed] hover:underline"
             >
               Reset filters
             </button>
@@ -360,31 +422,31 @@ export default function LandingPage() {
             {filteredClients.map((client) => (
               <article
                 key={client.slug}
-                className="group flex flex-col justify-between rounded-2xl border border-white/10 bg-white/[0.025] p-5 transition duration-200 hover:-translate-y-1 hover:border-white/20 hover:bg-white/[0.04]"
+                className="flex flex-col justify-between rounded-lg border border-[#0a2540]/12 bg-white p-5 transition hover:border-[#2f80ed]"
               >
                 <div>
                   <DemoMiniPreview theme={client.previewTheme} clientName={client.clientName} />
 
-                  <div className="mt-5 flex items-center justify-between gap-2">
+                  <div className="mt-4 flex items-center justify-between gap-2">
                     <span
-                      className={`rounded-full border px-2.5 py-0.5 text-[11px] font-medium ${client.badgeClass}`}
+                      className={`rounded border px-2.5 py-0.5 text-[11px] font-semibold ${client.badgeClass}`}
                     >
                       {client.status}
                     </span>
-                    <span className="text-xs text-zinc-500">
+                    <span className="text-xs font-medium text-[#52657a]">
                       {client.industry} • {client.updatedAt}
                     </span>
                   </div>
 
-                  <h3 className="mt-3 text-xl font-bold text-white">{client.clientName}</h3>
-                  <p className="mt-1.5 text-sm leading-relaxed text-zinc-400">{client.tagline}</p>
+                  <h3 className="mt-3 text-lg font-bold text-[#0a2540]">{client.clientName}</h3>
+                  <p className="mt-1.5 text-sm leading-relaxed text-[#425466]">{client.tagline}</p>
 
                   {/* Deliverables */}
                   <div className="mt-4 flex flex-wrap gap-1.5">
                     {client.deliverables.map((tag) => (
                       <span
                         key={tag}
-                        className="rounded-md border border-white/10 bg-white/[0.03] px-2 py-0.5 text-[11px] text-zinc-300"
+                        className="rounded border border-[#0a2540]/10 bg-[#f8fafd] px-2 py-0.5 text-[11px] font-medium text-[#425466]"
                       >
                         {tag}
                       </span>
@@ -392,12 +454,15 @@ export default function LandingPage() {
                   </div>
                 </div>
 
-                <div className="mt-6 border-t border-white/10 pt-4">
+                <div className="mt-6 border-t border-[#0a2540]/10 pt-4">
                   <div className="mb-4 grid grid-cols-2 gap-2">
                     {client.metrics?.map((m) => (
-                      <div key={m.label} className="rounded-lg bg-black/30 px-3 py-2">
-                        <div className="text-[10px] text-zinc-500">{m.label}</div>
-                        <div className="text-xs font-semibold text-zinc-200 truncate">{m.value}</div>
+                      <div
+                        key={m.label}
+                        className="rounded border border-[#0a2540]/10 bg-[#f8fafd] px-3 py-2"
+                      >
+                        <div className="text-[10px] font-medium text-[#52657a]">{m.label}</div>
+                        <div className="text-xs font-bold text-[#0a2540] truncate">{m.value}</div>
                       </div>
                     ))}
                   </div>
@@ -405,7 +470,7 @@ export default function LandingPage() {
                   <div className="flex items-center gap-2">
                     <Link
                       to={`/demos/${client.slug}`}
-                      className="flex flex-1 items-center justify-center gap-1.5 rounded-xl bg-white py-2.5 text-xs font-semibold text-zinc-950 transition hover:bg-zinc-200"
+                      className="flex flex-1 items-center justify-center gap-1.5 rounded-md bg-[#0a2540] py-2.5 text-xs font-semibold text-white transition hover:bg-[#2f80ed]"
                     >
                       <span>Launch Demo</span>
                       <ArrowUpRight className="h-3.5 w-3.5" />
@@ -415,10 +480,10 @@ export default function LandingPage() {
                       type="button"
                       onClick={() => handleCopyLink(client.slug)}
                       title="Copy direct client URL"
-                      className="inline-flex items-center justify-center rounded-xl border border-white/10 bg-white/5 p-2.5 text-zinc-300 transition hover:bg-white/10 hover:text-white"
+                      className="inline-flex items-center justify-center rounded-md border border-[#0a2540]/15 bg-white p-2.5 text-[#425466] transition hover:border-[#2f80ed] hover:text-[#0a2540]"
                     >
                       {copiedSlug === client.slug ? (
-                        <Check className="h-4 w-4 text-emerald-400" />
+                        <Check className="h-4 w-4 text-emerald-600" />
                       ) : (
                         <Copy className="h-4 w-4" />
                       )}
@@ -429,7 +494,7 @@ export default function LandingPage() {
                         type="button"
                         onClick={() => handleDeleteCustom(client.slug)}
                         title="Remove custom draft"
-                        className="inline-flex items-center justify-center rounded-xl border border-rose-500/20 bg-rose-500/10 p-2.5 text-rose-300 transition hover:bg-rose-500/20"
+                        className="inline-flex items-center justify-center rounded-md border border-rose-200 bg-rose-50 p-2.5 text-rose-700 transition hover:bg-rose-100"
                       >
                         <Trash2 className="h-4 w-4" />
                       </button>
@@ -442,72 +507,111 @@ export default function LandingPage() {
         )}
       </section>
 
-      {/* Studio Capabilities */}
-      <section id="workflow" className="border-y border-white/10 bg-white/[0.015] py-20">
-        <div className="mx-auto max-w-7xl px-6">
-          <div className="max-w-2xl">
-            <div className="text-xs font-semibold tracking-wider text-indigo-400 uppercase">
-              Built for Multi-Client Velocity
-            </div>
-            <h2 className="mt-2 text-3xl font-bold text-white">
-              One Demo Platform, Infinite Client Experiences
+      {/* Capabilities List matching jervix.com .service-card rows */}
+      <section id="capabilities" className="border-y border-[#0a2540]/10 bg-[#f8fafd] py-16 lg:py-20">
+        <div className="mx-auto max-w-[1320px] px-6">
+          <div className="max-w-2xl mb-8">
+            <p className="text-xs font-extrabold tracking-[0.16em] text-[#2f80ed] uppercase">
+              Capabilities
+            </p>
+            <h2 className="mt-2 text-3xl font-extrabold tracking-tight text-[#0a2540] sm:text-4xl">
+              Structured demo engineering{' '}
+              <span className="font-serif italic font-normal text-[#2f80ed]">
+                for client pitches.
+              </span>
             </h2>
           </div>
 
-          <div className="mt-10 grid gap-6 md:grid-cols-3">
-            {[
-              {
-                icon: Layers,
-                title: 'Isolated Client Pages',
-                desc: 'Each client demo lives under /demos/:slug with its own typography, palette, state, and interactive components.',
-              },
-              {
-                icon: MonitorSmartphone,
-                title: 'Live Viewport Switcher',
-                desc: 'Present Desktop, Tablet, and Mobile layouts live during client calls using the collapsible Jervix Demo Bar.',
-              },
-              {
-                icon: Sparkles,
-                title: 'Instant Pitch URLs',
-                desc: 'Share direct client links or minimize the demo bar for a 100% distraction-free production feel.',
-              },
-            ].map(({ icon: Icon, title, desc }) => (
+          <div className="border-t border-[#0a2540]/10">
+            {CAPABILITY_ROWS.map(({ kicker, title, desc, icon: Icon, actionLabel, href }) => (
               <div
                 key={title}
-                className="rounded-2xl border border-white/10 bg-[#0D0D11] p-6 space-y-3"
+                className="grid gap-4 border-b border-[#0a2540]/10 py-6 md:grid-cols-[72px_1fr_auto] md:items-center md:gap-8"
               >
-                <div className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-indigo-500/15 text-indigo-300">
-                  <Icon className="h-5 w-5" />
+                <div className="flex h-14 w-14 items-center justify-center rounded-lg border border-[#0a2540]/10 bg-white text-[#0a2540]">
+                  <Icon className="h-6 w-6 text-[#2f80ed]" />
                 </div>
-                <h3 className="text-lg font-semibold text-white">{title}</h3>
-                <p className="text-sm leading-relaxed text-zinc-400">{desc}</p>
+                <div>
+                  <div className="text-[11px] font-bold tracking-wider text-[#2f80ed] uppercase">
+                    {kicker}
+                  </div>
+                  <h3 className="mt-0.5 text-lg font-bold text-[#0a2540]">{title}</h3>
+                  <p className="mt-1 max-w-2xl text-sm text-[#425466]">{desc}</p>
+                </div>
+                <a
+                  href={href}
+                  className="inline-flex items-center gap-1.5 text-xs font-bold text-[#0a2540] hover:text-[#2f80ed] transition"
+                >
+                  <span>{actionLabel}</span>
+                  <ArrowRight className="h-3.5 w-3.5" />
+                </a>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* Developer / Architecture Guide */}
-      <section id="architecture" className="mx-auto max-w-7xl px-6 py-20">
-        <div className="grid gap-10 rounded-3xl border border-white/10 bg-gradient-to-br from-indigo-500/10 via-zinc-900/40 to-cyan-500/5 p-8 md:p-10 lg:grid-cols-12 lg:items-center">
+      {/* Client-Friendly Workflow matching jervix.com .process-step */}
+      <section id="process" className="mx-auto max-w-[1320px] px-6 py-16 lg:py-20">
+        <div className="max-w-2xl">
+          <p className="text-xs font-extrabold tracking-[0.16em] text-[#2f80ed] uppercase">
+            Client-Friendly Workflow
+          </p>
+          <h2 className="mt-2 text-3xl font-extrabold tracking-tight text-[#0a2540] sm:text-4xl">
+            A clear process that keeps every{' '}
+            <span className="font-serif italic font-normal text-[#2f80ed]">
+              client demo predictable.
+            </span>
+          </h2>
+        </div>
+
+        <div className="mt-10 grid gap-6 md:grid-cols-3">
+          {WORKFLOW_STEPS.map((item) => (
+            <article
+              key={item.step}
+              className="rounded-lg border border-[#0a2540]/12 bg-white p-6 space-y-3"
+            >
+              <div className="flex items-center justify-between border-b border-[#0a2540]/10 pb-3">
+                <span className="font-mono text-sm font-bold text-[#2f80ed]">{item.step}</span>
+                <span className="text-[11px] font-semibold text-[#52657a] uppercase">Phase</span>
+              </div>
+              <h3 className="text-lg font-bold text-[#0a2540]">{item.title}</h3>
+              <p className="text-sm leading-relaxed text-[#425466]">{item.desc}</p>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      {/* Developer / Architecture Band */}
+      <section id="architecture" className="border-t border-[#0a2540]/10 bg-[#f5f9ff] py-16">
+        <div className="mx-auto grid max-w-[1320px] gap-10 px-6 lg:grid-cols-12 lg:items-center">
           <div className="lg:col-span-6 space-y-4">
-            <div className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3 py-1 text-xs text-zinc-300">
-              <Code2 className="h-3.5 w-3.5 text-indigo-300" />
-              <span>Scalable Demo Registry</span>
+            <div className="inline-flex items-center gap-2 rounded-full border border-[#0a2540]/12 bg-white px-3 py-1 text-xs font-semibold text-[#0a2540]">
+              <Code2 className="h-3.5 w-3.5 text-[#2f80ed]" />
+              <span>Modular Demo Registry</span>
             </div>
-            <h2 className="text-3xl font-bold text-white">
+            <h2 className="text-3xl font-extrabold tracking-tight text-[#0a2540]">
               Add a New Client Demo Page in Minutes
             </h2>
-            <p className="text-sm leading-relaxed text-zinc-400">
-              Drop a new React page in <code className="text-indigo-300">src/demos/</code>, add
-              its metadata to <code className="text-indigo-300">src/data/clients.js</code>, and it
-              automatically appears in the Jervix directory, hero switcher, and demo bar. Or
-              draft one right now in the browser.
+            <p className="text-sm leading-relaxed text-[#425466]">
+              Create a React component inside{' '}
+              <code className="rounded border border-[#0a2540]/10 bg-white px-1.5 py-0.5 font-mono text-xs text-[#0a2540]">
+                src/demos/
+              </code>
+              , register its metadata in{' '}
+              <code className="rounded border border-[#0a2540]/10 bg-white px-1.5 py-0.5 font-mono text-xs text-[#0a2540]">
+                src/data/clients.js
+              </code>
+              , and map it in{' '}
+              <code className="rounded border border-[#0a2540]/10 bg-white px-1.5 py-0.5 font-mono text-xs text-[#0a2540]">
+                src/demos/registry.js
+              </code>
+              . Or draft a live prototype directly in the browser.
             </p>
             <button
               type="button"
               onClick={() => setModalOpen(true)}
-              className="inline-flex items-center gap-2 rounded-xl bg-white px-5 py-2.5 text-xs font-semibold text-zinc-950 hover:bg-zinc-200 transition"
+              className="inline-flex items-center gap-2 rounded-full bg-[#0a2540] px-5 py-2.5 text-xs font-semibold text-white transition hover:bg-[#2f80ed]"
             >
               <Plus className="h-3.5 w-3.5" />
               <span>Draft a Client Demo Now</span>
@@ -515,17 +619,17 @@ export default function LandingPage() {
           </div>
 
           <div className="lg:col-span-6">
-            <div className="overflow-hidden rounded-2xl border border-white/10 bg-[#07070A]">
+            <div className="overflow-hidden rounded-lg border border-[#0a2540]/15 bg-[#0a2540]">
               <div className="flex items-center justify-between border-b border-white/10 px-4 py-2.5">
-                <span className="font-mono text-[11px] text-zinc-400">src/data/clients.js</span>
+                <span className="font-mono text-[11px] text-white/70">src/data/clients.js</span>
                 <button
                   type="button"
                   onClick={handleCopySnippet}
-                  className="inline-flex items-center gap-1 text-[11px] text-zinc-400 hover:text-white"
+                  className="inline-flex items-center gap-1 text-[11px] font-medium text-white/75 hover:text-white"
                 >
                   {copiedCode ? (
                     <>
-                      <Check className="h-3 w-3 text-emerald-400" />
+                      <Check className="h-3 w-3 text-emerald-300" />
                       <span className="text-emerald-300">Copied</span>
                     </>
                   ) : (
@@ -536,7 +640,7 @@ export default function LandingPage() {
                   )}
                 </button>
               </div>
-              <pre className="overflow-x-auto p-4 font-mono text-xs leading-relaxed text-indigo-200">
+              <pre className="overflow-x-auto p-4 font-mono text-xs leading-relaxed text-blue-100">
                 <code>{ARCHITECTURE_SNIPPET}</code>
               </pre>
             </div>
@@ -544,32 +648,91 @@ export default function LandingPage() {
         </div>
       </section>
 
-      {/* Footer */}
-      <footer className="border-t border-white/10 py-10">
-        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 px-6 text-xs text-zinc-500 sm:flex-row">
-          <div className="flex items-center gap-2">
-            <span className="font-semibold text-zinc-200">Jervix</span>
-            <span>• Client Demo Studio</span>
+      {/* Navy Footer matching jervix.com (--footer-bg: #0a2540) */}
+      <footer className="bg-[#0a2540] text-white">
+        <div className="mx-auto max-w-[1320px] px-6 py-12">
+          <div className="grid gap-8 border-b border-white/10 pb-8 md:grid-cols-12">
+            <div className="md:col-span-5 space-y-3">
+              <div className="inline-flex items-center gap-2 rounded-md bg-white px-2.5 py-1.5">
+                <img
+                  src="/images/jervix/logo.png"
+                  alt="Jervix Technologies"
+                  className="h-5 w-auto object-contain"
+                />
+              </div>
+              <p className="max-w-sm text-xs leading-relaxed text-white/70">
+                Jervix Technologies builds custom software, AI systems, web &amp; mobile platforms,
+                and interactive client demos.
+              </p>
+            </div>
+
+            <div className="md:col-span-4 space-y-2">
+              <div className="text-xs font-bold uppercase tracking-wider text-white/55">
+                Active Client Routes
+              </div>
+              <ul className="space-y-1.5 text-xs text-white/80">
+                {clients.map((c) => (
+                  <li key={c.slug}>
+                    <Link to={`/demos/${c.slug}`} className="hover:text-[#2f80ed] transition">
+                      /demos/{c.slug} — {c.clientName}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div className="md:col-span-3 space-y-2">
+              <div className="text-xs font-bold uppercase tracking-wider text-white/55">
+                Company
+              </div>
+              <ul className="space-y-1.5 text-xs text-white/80">
+                <li>
+                  <a
+                    href="https://www.jervix.com/"
+                    target="_blank"
+                    rel="noreferrer"
+                    className="hover:text-[#2f80ed] transition"
+                  >
+                    Official Website (jervix.com)
+                  </a>
+                </li>
+                <li>
+                  <a href="#demos" className="hover:text-[#2f80ed] transition">
+                    Client Demo Directory
+                  </a>
+                </li>
+                <li>
+                  <a href="#architecture" className="hover:text-[#2f80ed] transition">
+                    Developer Guide
+                  </a>
+                </li>
+              </ul>
+            </div>
           </div>
-          <div>Built with React, Vite &amp; Tailwind CSS</div>
+
+          <div className="mt-6 flex flex-col items-center justify-between gap-3 text-xs text-white/55 sm:flex-row">
+            <div>Jervix Technologies • Client Demo Studio</div>
+            <div>New Delhi &amp; Patna • MSME Registered</div>
+          </div>
         </div>
       </footer>
 
-      {/* New Client Demo Modal */}
+      {/* New Client Demo Modal (Zero Shadow, Clean Border) */}
       {modalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4 backdrop-blur-sm">
-          <div className="w-full max-w-lg rounded-2xl border border-white/15 bg-[#101014] p-6 shadow-2xl">
-            <div className="flex items-center justify-between border-b border-white/10 pb-4">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#0a2540]/45 p-4 backdrop-blur-xs">
+          <div className="w-full max-w-lg rounded-xl border border-[#0a2540]/15 bg-white p-6">
+            <div className="flex items-center justify-between border-b border-[#0a2540]/10 pb-4">
               <div>
-                <h3 className="text-lg font-bold text-white">Create New Client Demo</h3>
-                <p className="text-xs text-zinc-400">
-                  Generates a live <code className="text-indigo-300">/demos/:slug</code> page immediately.
+                <h3 className="text-lg font-bold text-[#0a2540]">Create New Client Demo</h3>
+                <p className="text-xs text-[#52657a]">
+                  Generates a live{' '}
+                  <code className="font-mono text-[#2f80ed]">/demos/:slug</code> page immediately.
                 </p>
               </div>
               <button
                 type="button"
                 onClick={() => setModalOpen(false)}
-                className="rounded-lg p-1 text-zinc-400 hover:bg-white/10 hover:text-white"
+                className="rounded-lg p-1 text-[#52657a] hover:bg-[#f5f9ff] hover:text-[#0a2540]"
               >
                 <X className="h-5 w-5" />
               </button>
@@ -577,7 +740,7 @@ export default function LandingPage() {
 
             <form onSubmit={handleCreateDemo} className="mt-5 space-y-4">
               <div>
-                <label className="mb-1.5 block text-xs font-medium text-zinc-300">
+                <label className="mb-1.5 block text-xs font-semibold text-[#0a2540]">
                   Client Name
                 </label>
                 <input
@@ -585,17 +748,17 @@ export default function LandingPage() {
                   value={draftName}
                   onChange={(e) => setDraftName(e.target.value)}
                   placeholder="e.g. Horizon Logistics"
-                  className="w-full rounded-xl border border-white/15 bg-black/40 px-3.5 py-2.5 text-sm text-white placeholder:text-zinc-500 focus:border-indigo-400 focus:outline-none"
+                  className="w-full rounded-lg border border-[#0a2540]/15 bg-[#f8fafd] px-3.5 py-2.5 text-sm text-[#0a2540] placeholder:text-[#52657a] focus:border-[#2f80ed] focus:bg-white focus:outline-none"
                 />
                 {draftName && (
-                  <p className="mt-1 font-mono text-[11px] text-indigo-300">
-                    URL: /demos/{slugify(draftName)}
+                  <p className="mt-1 font-mono text-[11px] text-[#2f80ed]">
+                    Route: /demos/{slugify(draftName)}
                   </p>
                 )}
               </div>
 
               <div>
-                <label className="mb-1.5 block text-xs font-medium text-zinc-300">
+                <label className="mb-1.5 block text-xs font-semibold text-[#0a2540]">
                   Industry
                 </label>
                 <input
@@ -603,12 +766,12 @@ export default function LandingPage() {
                   value={draftIndustry}
                   onChange={(e) => setDraftIndustry(e.target.value)}
                   placeholder="e.g. Logistics, AI, FinTech, Real Estate"
-                  className="w-full rounded-xl border border-white/15 bg-black/40 px-3.5 py-2.5 text-sm text-white placeholder:text-zinc-500 focus:border-indigo-400 focus:outline-none"
+                  className="w-full rounded-lg border border-[#0a2540]/15 bg-[#f8fafd] px-3.5 py-2.5 text-sm text-[#0a2540] placeholder:text-[#52657a] focus:border-[#2f80ed] focus:bg-white focus:outline-none"
                 />
               </div>
 
               <div>
-                <label className="mb-1.5 block text-xs font-medium text-zinc-300">
+                <label className="mb-1.5 block text-xs font-semibold text-[#0a2540]">
                   One-Line Value Proposition
                 </label>
                 <input
@@ -616,18 +779,18 @@ export default function LandingPage() {
                   value={draftTagline}
                   onChange={(e) => setDraftTagline(e.target.value)}
                   placeholder="Autonomous freight routing & live customs visibility."
-                  className="w-full rounded-xl border border-white/15 bg-black/40 px-3.5 py-2.5 text-sm text-white placeholder:text-zinc-500 focus:border-indigo-400 focus:outline-none"
+                  className="w-full rounded-lg border border-[#0a2540]/15 bg-[#f8fafd] px-3.5 py-2.5 text-sm text-[#0a2540] placeholder:text-[#52657a] focus:border-[#2f80ed] focus:bg-white focus:outline-none"
                 />
               </div>
 
               <div>
-                <label className="mb-1.5 block text-xs font-medium text-zinc-300">
+                <label className="mb-1.5 block text-xs font-semibold text-[#0a2540]">
                   Demo Modules (comma separated)
                 </label>
                 <input
                   value={draftDeliverables}
                   onChange={(e) => setDraftDeliverables(e.target.value)}
-                  className="w-full rounded-xl border border-white/15 bg-black/40 px-3.5 py-2.5 text-sm text-white focus:border-indigo-400 focus:outline-none"
+                  className="w-full rounded-lg border border-[#0a2540]/15 bg-[#f8fafd] px-3.5 py-2.5 text-sm text-[#0a2540] focus:border-[#2f80ed] focus:bg-white focus:outline-none"
                 />
               </div>
 
@@ -635,13 +798,13 @@ export default function LandingPage() {
                 <button
                   type="button"
                   onClick={() => setModalOpen(false)}
-                  className="rounded-xl border border-white/10 px-4 py-2.5 text-xs font-medium text-zinc-300 hover:bg-white/5"
+                  className="rounded-lg border border-[#0a2540]/15 px-4 py-2.5 text-xs font-semibold text-[#425466] hover:bg-[#f8fafd]"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
-                  className="inline-flex items-center gap-1.5 rounded-xl bg-indigo-500 px-5 py-2.5 text-xs font-semibold text-white hover:bg-indigo-400 transition"
+                  className="inline-flex items-center gap-1.5 rounded-lg bg-[#0a2540] px-5 py-2.5 text-xs font-semibold text-white hover:bg-[#2f80ed] transition"
                 >
                   <span>Create &amp; Launch Demo</span>
                   <ArrowRight className="h-3.5 w-3.5" />

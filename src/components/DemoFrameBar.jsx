@@ -8,7 +8,6 @@ import {
   EyeOff,
   Monitor,
   Smartphone,
-  Sparkles,
   Tablet,
 } from 'lucide-react';
 
@@ -38,9 +37,9 @@ export default function DemoFrameBar({
       <button
         type="button"
         onClick={() => setHidden(false)}
-        className="fixed bottom-4 right-4 z-50 flex items-center gap-2 rounded-full border border-white/15 bg-zinc-950/90 px-3.5 py-2 text-xs font-medium text-zinc-200 shadow-2xl backdrop-blur-md transition hover:border-indigo-400/50 hover:text-white"
+        className="fixed bottom-4 right-4 z-50 flex items-center gap-2 rounded-full border border-[#0a2540]/15 bg-white px-3.5 py-2 text-xs font-semibold text-[#0a2540] transition hover:border-[#2f80ed]"
       >
-        <Sparkles className="h-3.5 w-3.5 text-indigo-400" />
+        <span className="h-2 w-2 rounded-full bg-[#2f80ed]" />
         <span>Jervix Demo Bar</span>
       </button>
     );
@@ -48,12 +47,12 @@ export default function DemoFrameBar({
 
   return (
     <div className="fixed bottom-4 left-1/2 z-50 w-[min(94vw,860px)] -translate-x-1/2">
-      <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-white/15 bg-zinc-950/90 px-3 py-2 text-xs text-zinc-200 shadow-[0_20px_50px_rgba(0,0,0,0.65)] backdrop-blur-xl">
+      <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#0a2540]/15 bg-white/95 px-3 py-2 text-xs text-[#0a2540] backdrop-blur-md">
         {/* Left: Back to hub + Demo switcher */}
         <div className="flex items-center gap-2">
           <Link
             to="/"
-            className="inline-flex items-center gap-1.5 rounded-xl border border-white/10 bg-white/5 px-2.5 py-1.5 font-medium text-zinc-200 transition hover:bg-white/10 hover:text-white"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-[#0a2540]/12 bg-[#f5f9ff] px-2.5 py-1.5 font-semibold text-[#0a2540] transition hover:border-[#2f80ed]"
           >
             <ArrowLeft className="h-3.5 w-3.5" />
             <span>Jervix Hub</span>
@@ -63,17 +62,19 @@ export default function DemoFrameBar({
             <button
               type="button"
               onClick={() => setSwitcherOpen((o) => !o)}
-              className="inline-flex items-center gap-2 rounded-xl border border-white/10 bg-white/[0.04] px-3 py-1.5 font-medium text-white transition hover:bg-white/10"
+              className="inline-flex items-center gap-2 rounded-lg border border-[#0a2540]/12 bg-white px-3 py-1.5 font-semibold text-[#0a2540] transition hover:border-[#2f80ed]"
             >
-              <span className="h-2 w-2 rounded-full bg-emerald-400" />
+              <span className="h-2 w-2 rounded-full bg-[#2f80ed]" />
               <span>{currentClient.clientName}</span>
-              <span className="hidden text-zinc-400 sm:inline">• {currentClient.industry}</span>
-              <ChevronDown className="h-3.5 w-3.5 text-zinc-400" />
+              <span className="hidden text-[#52657a] font-normal sm:inline">
+                • {currentClient.industry}
+              </span>
+              <ChevronDown className="h-3.5 w-3.5 text-[#52657a]" />
             </button>
 
             {switcherOpen && (
-              <div className="absolute bottom-full left-0 mb-2 w-64 overflow-hidden rounded-xl border border-white/15 bg-zinc-950/95 p-1.5 shadow-2xl backdrop-blur-xl">
-                <div className="px-2.5 py-1 text-[10px] font-semibold tracking-wider text-zinc-500 uppercase">
+              <div className="absolute bottom-full left-0 mb-2 w-64 overflow-hidden rounded-xl border border-[#0a2540]/15 bg-white p-1.5">
+                <div className="px-2.5 py-1 text-[10px] font-bold tracking-wider text-[#52657a] uppercase">
                   Switch Client Demo
                 </div>
                 {allClients.map((client) => {
@@ -88,15 +89,15 @@ export default function DemoFrameBar({
                       }}
                       className={`flex w-full items-center justify-between rounded-lg px-2.5 py-2 text-left text-xs transition ${
                         active
-                          ? 'bg-indigo-500/20 text-white'
-                          : 'text-zinc-300 hover:bg-white/5 hover:text-white'
+                          ? 'bg-[#f0f6ff] font-semibold text-[#0a2540]'
+                          : 'text-[#425466] hover:bg-[#f8fafd] hover:text-[#0a2540]'
                       }`}
                     >
                       <div>
-                        <div className="font-medium">{client.clientName}</div>
-                        <div className="text-[10px] text-zinc-400">{client.industry}</div>
+                        <div className="font-semibold">{client.clientName}</div>
+                        <div className="text-[10px] text-[#52657a]">{client.industry}</div>
                       </div>
-                      {active && <Check className="h-3.5 w-3.5 text-indigo-400" />}
+                      {active && <Check className="h-3.5 w-3.5 text-[#2f80ed]" />}
                     </button>
                   );
                 })}
@@ -106,7 +107,7 @@ export default function DemoFrameBar({
         </div>
 
         {/* Center: Viewport preview toggle */}
-        <div className="hidden items-center gap-1 rounded-xl border border-white/10 bg-white/[0.03] p-0.5 md:flex">
+        <div className="hidden items-center gap-1 rounded-lg border border-[#0a2540]/12 bg-[#f8fafd] p-0.5 md:flex">
           {[
             { id: 'desktop', label: 'Desktop', icon: Monitor },
             { id: 'tablet', label: 'Tablet', icon: Tablet },
@@ -117,10 +118,10 @@ export default function DemoFrameBar({
               type="button"
               onClick={() => setViewport(id)}
               title={`${label} preview`}
-              className={`inline-flex items-center gap-1 rounded-lg px-2.5 py-1 text-[11px] font-medium transition ${
+              className={`inline-flex items-center gap-1 rounded-md px-2.5 py-1 text-[11px] font-semibold transition ${
                 viewport === id
-                  ? 'bg-white text-zinc-950 shadow-sm'
-                  : 'text-zinc-400 hover:text-zinc-100'
+                  ? 'bg-[#0a2540] text-white'
+                  : 'text-[#52657a] hover:text-[#0a2540]'
               }`}
             >
               <Icon className="h-3.5 w-3.5" />
@@ -134,12 +135,12 @@ export default function DemoFrameBar({
           <button
             type="button"
             onClick={handleCopy}
-            className="inline-flex items-center gap-1.5 rounded-xl border border-white/10 bg-white/5 px-2.5 py-1.5 font-medium text-zinc-200 transition hover:bg-white/10"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-[#0a2540]/12 bg-white px-2.5 py-1.5 font-semibold text-[#0a2540] transition hover:border-[#2f80ed]"
           >
             {copied ? (
               <>
-                <Check className="h-3.5 w-3.5 text-emerald-400" />
-                <span className="text-emerald-300">Copied</span>
+                <Check className="h-3.5 w-3.5 text-emerald-600" />
+                <span className="text-emerald-700">Copied</span>
               </>
             ) : (
               <>
@@ -153,7 +154,7 @@ export default function DemoFrameBar({
             type="button"
             onClick={() => setHidden(true)}
             title="Minimize demo bar"
-            className="inline-flex items-center justify-center rounded-xl border border-white/10 bg-white/5 p-1.5 text-zinc-400 transition hover:bg-white/10 hover:text-white"
+            className="inline-flex items-center justify-center rounded-lg border border-[#0a2540]/12 bg-white p-1.5 text-[#52657a] transition hover:border-[#2f80ed] hover:text-[#0a2540]"
           >
             <EyeOff className="h-3.5 w-3.5" />
           </button>
