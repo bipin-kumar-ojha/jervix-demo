@@ -15,7 +15,7 @@
     </xml>
   </noscript>
   <![endif]-->
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;0,800;1,600;1,700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet" />
   <style>
     html, body {
       margin: 0 !important;
@@ -40,6 +40,66 @@
     a {
       text-decoration: none;
     }
+
+    @keyframes fk-wordmark-flow {
+      0%, 35% {
+        background-position: -135% 0%, 50% 50%, 18% 36%;
+      }
+      78% {
+        background-position: 235% 0%, 50% 50%, 82% 64%;
+      }
+      100% {
+        background-position: 235% 0%, 50% 50%, 18% 36%;
+      }
+    }
+
+    @keyframes fk-beacon-pulse {
+      0%, 100% {
+        opacity: 1;
+        transform: scale(1);
+      }
+      50% {
+        opacity: 0.45;
+        transform: scale(1.35);
+      }
+    }
+
+    .fk-animated-fill {
+      background-image:
+        linear-gradient(112deg, transparent 35%, rgba(255, 255, 255, 0.9) 47.5%, rgba(244, 114, 182, 0.75) 52.5%, transparent 65%),
+        linear-gradient(rgba(255, 240, 248, 0.28), rgba(255, 240, 248, 0.28)),
+        url('https://preview.jervix.com/images/fitknockk/ai-gym-partners.jpg');
+      background-size: 240% 100%, 100% 100%, 130% auto;
+      background-repeat: no-repeat;
+      animation: fk-wordmark-flow 5.6s ease-in-out infinite;
+    }
+
+    .fk-wordmark-text {
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: #f472b6;
+      -webkit-text-fill-color: transparent;
+      -webkit-text-stroke: 1px rgba(255, 255, 255, 0.36);
+      display: inline-block;
+      transform: scaleX(1.08) skewX(-4deg);
+      transform-origin: left center;
+    }
+
+    .fk-f-mask {
+      -webkit-mask-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2092%2074%27%3E%3Cpath%20d%3D%27M7%2022.5C28%2015.5%2056%209.5%2089%205.5C64%2013%2038%2019.5%2011%2025.5L7%2022.5Z%27%20fill%3D%27%23000%27%2F%3E%3Cpath%20d%3D%27M27.5%2017.5L33.5%2016L23.5%2064.5L17.5%2071L18.5%2063.5L27.5%2017.5Z%27%20fill%3D%27%23000%27%2F%3E%3Cpath%20d%3D%27M8%2044.5C26%2040%2046%2036%2069%2033.5C50%2038.5%2031%2043%2010.5%2047.5L8%2044.5Z%27%20fill%3D%27%23000%27%2F%3E%3C%2Fsvg%3E");
+      mask-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2092%2074%27%3E%3Cpath%20d%3D%27M7%2022.5C28%2015.5%2056%209.5%2089%205.5C64%2013%2038%2019.5%2011%2025.5L7%2022.5Z%27%20fill%3D%27%23000%27%2F%3E%3Cpath%20d%3D%27M27.5%2017.5L33.5%2016L23.5%2064.5L17.5%2071L18.5%2063.5L27.5%2017.5Z%27%20fill%3D%27%23000%27%2F%3E%3Cpath%20d%3D%27M8%2044.5C26%2040%2046%2036%2069%2033.5C50%2038.5%2031%2043%2010.5%2047.5L8%2044.5Z%27%20fill%3D%27%23000%27%2F%3E%3C%2Fsvg%3E");
+      -webkit-mask-size: contain;
+      mask-size: contain;
+      -webkit-mask-repeat: no-repeat;
+      mask-repeat: no-repeat;
+      -webkit-mask-position: center;
+      mask-position: center;
+    }
+
+    .fk-pulse-dot {
+      animation: fk-beacon-pulse 1.8s ease-in-out infinite;
+    }
+
     @media only screen and (max-width: 620px) {
       .email-container {
         width: 100% !important;
@@ -55,11 +115,26 @@
         max-width: 100% !important;
         padding-left: 0 !important;
         padding-right: 0 !important;
-        padding-bottom: 24px !important;
+        padding-bottom: 20px !important;
+      }
+      .metric-cell {
+        display: block !important;
+        width: 100% !important;
+        padding: 12px 0 !important;
+        border-left: 0 !important;
+        border-top: 1px solid #f4e8ee !important;
       }
       .hero-title {
         font-size: 32px !important;
         line-height: 1.12 !important;
+      }
+      .fk-knockout-text {
+        font-size: 34px !important;
+      }
+      .fk-knockout-f-box {
+        width: 58px !important;
+        height: 46px !important;
+        margin-right: -16px !important;
       }
     }
   </style>
@@ -81,7 +156,7 @@
             <td style="background-color:#e11d74; height:3px; font-size:0; line-height:0;">&nbsp;</td>
           </tr>
 
-          <!-- Clean Light Header -->
+          <!-- 1. Clean Light Header -->
           <tr>
             <td class="mobile-pad" style="background-color:#ffffff; padding:32px 44px 20px 44px;">
               <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0">
@@ -101,9 +176,9 @@
             </td>
           </tr>
 
-          <!-- Airy Light Editorial Hero -->
+          <!-- 2. Airy Light Editorial Hero -->
           <tr>
-            <td class="mobile-pad" style="background-color:#ffffff; padding:18px 44px 36px 44px;">
+            <td class="mobile-pad" style="background-color:#ffffff; padding:18px 44px 32px 44px;">
               <p style="margin:0 0 12px 0; font-family:'Montserrat', Arial, sans-serif; font-size:11px; font-weight:700; letter-spacing:2px; text-transform:uppercase; color:#e11d74;">
                 Founding Launch Invitation
               </p>
@@ -151,9 +226,31 @@
             </td>
           </tr>
 
-          <!-- Minimalist Blush Offer Block (Clean Borderless Spec Table Style) -->
+          <!-- 3. Architectural Launch Metrics Bar -->
           <tr>
-            <td class="mobile-pad" style="background-color:#ffffff; padding:4px 44px 36px 44px;">
+            <td class="mobile-pad" style="background-color:#ffffff; padding:0 44px 36px 44px;">
+              <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="border-top:1px solid #f4e8ee; border-bottom:1px solid #f4e8ee;">
+                <tr>
+                  <td class="metric-cell" width="33%" align="center" style="padding:20px 10px;">
+                    <div style="font-family:'Montserrat', Arial, sans-serif; font-size:22px; font-weight:800; color:#e11d74;">10 Days</div>
+                    <div style="margin-top:4px; font-family:'Montserrat', Arial, sans-serif; font-size:10px; font-weight:700; letter-spacing:1px; text-transform:uppercase; color:#71717a;">Winter App Release</div>
+                  </td>
+                  <td class="metric-cell" width="34%" align="center" style="padding:20px 10px; border-left:1px solid #f4e8ee;">
+                    <div style="font-family:'Montserrat', Arial, sans-serif; font-size:22px; font-weight:800; color:#111115;">3x More</div>
+                    <div style="margin-top:4px; font-family:'Montserrat', Arial, sans-serif; font-size:10px; font-weight:700; letter-spacing:1px; text-transform:uppercase; color:#71717a;">Weekly Consistency</div>
+                  </td>
+                  <td class="metric-cell" width="33%" align="center" style="padding:20px 10px; border-left:1px solid #f4e8ee;">
+                    <div style="font-family:'Montserrat', Arial, sans-serif; font-size:22px; font-weight:800; color:#e11d74;">100%</div>
+                    <div style="margin-top:4px; font-family:'Montserrat', Arial, sans-serif; font-size:10px; font-weight:700; letter-spacing:1px; text-transform:uppercase; color:#71717a;">Verified Buddies</div>
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+
+          <!-- 4. Minimalist Blush Offer Block -->
+          <tr>
+            <td class="mobile-pad" style="background-color:#ffffff; padding:0 44px 38px 44px;">
               <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="background-color:#fdf2f7; border-radius:20px;">
                 <tr>
                   <td style="padding:32px 30px;">
@@ -164,7 +261,6 @@
                       Complimentary Founding Membership
                     </h2>
 
-                    <!-- Structured Editorial Spec Rows -->
                     <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0">
                       <tr>
                         <td style="padding:12px 0; border-top:1px solid #f4d2e4; font-family:'Montserrat', Arial, sans-serif; font-size:12px; font-weight:600; color:#71717a;">
@@ -199,9 +295,51 @@
             </td>
           </tr>
 
-          <!-- Clean Borderless 2x2 Lifestyle Grid -->
+          <!-- 5. How FitKnockk Works in 3 Steps -->
           <tr>
-            <td class="mobile-pad" style="background-color:#ffffff; padding:4px 44px 36px 44px;">
+            <td class="mobile-pad" style="background-color:#ffffff; padding:0 44px 38px 44px;">
+              <p style="margin:0 0 6px 0; font-family:'Montserrat', Arial, sans-serif; font-size:10px; font-weight:700; letter-spacing:1.8px; text-transform:uppercase; color:#e11d74;">
+                Simple 3-Step Matching
+              </p>
+              <h3 style="margin:0 0 22px 0; font-family:'Montserrat', Arial, sans-serif; font-size:21px; font-weight:800; letter-spacing:-0.3px; color:#111115;">
+                From Solo Hesitation to Daily Momentum
+              </h3>
+
+              <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0">
+                <tr>
+                  <td width="44" valign="top" style="padding:14px 0; border-top:1px solid #f4e8ee; font-family:'Courier New', Courier, monospace; font-size:14px; font-weight:800; color:#e11d74;">
+                    01
+                  </td>
+                  <td valign="top" style="padding:14px 0; border-top:1px solid #f4e8ee;">
+                    <div style="font-family:'Montserrat', Arial, sans-serif; font-size:14px; font-weight:700; color:#111115;">Pick Your Vibe &amp; Preferred Time</div>
+                    <div style="margin-top:4px; font-family:'Montserrat', Arial, sans-serif; font-size:12px; line-height:1.65; color:#52525b;">Choose Gym Partner, Morning Run, Yoga &amp; Exercise, or Garden Walk &amp; Gup-Shup in under 30 seconds.</div>
+                  </td>
+                </tr>
+                <tr>
+                  <td width="44" valign="top" style="padding:14px 0; border-top:1px solid #f4e8ee; font-family:'Courier New', Courier, monospace; font-size:14px; font-weight:800; color:#e11d74;">
+                    02
+                  </td>
+                  <td valign="top" style="padding:14px 0; border-top:1px solid #f4e8ee;">
+                    <div style="font-family:'Montserrat', Arial, sans-serif; font-size:14px; font-weight:700; color:#111115;">Connect With Verified Nearby Buddies</div>
+                    <div style="margin-top:4px; font-family:'Montserrat', Arial, sans-serif; font-size:12px; line-height:1.65; color:#52525b;">Browse verified neighborhood profiles with matching pace, gym branch, and women-only filter options.</div>
+                  </td>
+                </tr>
+                <tr>
+                  <td width="44" valign="top" style="padding:14px 0; border-top:1px solid #f4e8ee; border-bottom:1px solid #f4e8ee; font-family:'Courier New', Courier, monospace; font-size:14px; font-weight:800; color:#e11d74;">
+                    03
+                  </td>
+                  <td valign="top" style="padding:14px 0; border-top:1px solid #f4e8ee; border-bottom:1px solid #f4e8ee;">
+                    <div style="font-family:'Montserrat', Arial, sans-serif; font-size:14px; font-weight:700; color:#111115;">Knock, Meet &amp; Build Unstoppable Streaks</div>
+                    <div style="margin-top:4px; font-family:'Montserrat', Arial, sans-serif; font-size:12px; line-height:1.65; color:#52525b;">Send a quick Knock before your session—someone friendly is waiting for you at the park gate or gym floor.</div>
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+
+          <!-- 6. Clean Borderless 2x2 Lifestyle Grid -->
+          <tr>
+            <td class="mobile-pad" style="background-color:#ffffff; padding:0 44px 38px 44px;">
               <p style="margin:0 0 6px 0; font-family:'Montserrat', Arial, sans-serif; font-size:10px; font-weight:700; letter-spacing:1.8px; text-transform:uppercase; color:#e11d74;">
                 Real-Life Consistency
               </p>
@@ -257,28 +395,102 @@
             </td>
           </tr>
 
-          <!-- Minimal Blush Quote & Final Invitation -->
+          <!-- 7. Safety & Startup Safari Feature Strip -->
           <tr>
-            <td class="mobile-pad" style="background-color:#fff8fb; padding:36px 44px; text-align:center; border-top:1px solid #f5e6ee;">
-              <p style="margin:0 0 18px 0; font-family:'Montserrat', Arial, sans-serif; font-size:16px; font-weight:600; font-style:italic; line-height:1.65; color:#111115;">
-                &ldquo;Because nobody should ever skip the gym, a morning run, or a garden walk feeling alone.&rdquo;
-              </p>
-              <a href="https://preview.jervix.com/demos/fitknockk" style="display:inline-block; background-color:#111115; border-radius:999px; padding:13px 28px; font-family:'Montserrat', Arial, sans-serif; font-size:11px; font-weight:700; letter-spacing:1.4px; text-transform:uppercase; color:#ffffff;">
-                Reserve Your Winter Spot &rarr;
-              </a>
+            <td class="mobile-pad" style="background-color:#ffffff; padding:0 44px 38px 44px;">
+              <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0">
+                <tr>
+                  <td class="stack-col" width="50%" valign="top" style="padding-right:8px;">
+                    <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="background-color:#fdf7fa; border-radius:16px;">
+                      <tr>
+                        <td style="padding:20px;">
+                          <div style="font-family:'Montserrat', Arial, sans-serif; font-size:10px; font-weight:700; letter-spacing:1.4px; text-transform:uppercase; color:#e11d74;">Built for Trust</div>
+                          <div style="margin-top:6px; font-family:'Montserrat', Arial, sans-serif; font-size:14px; font-weight:700; color:#111115;">Safety &amp; Women-Only Filters</div>
+                          <div style="margin-top:6px; font-family:'Montserrat', Arial, sans-serif; font-size:12px; line-height:1.6; color:#52525b;">Every profile is verified with clear preference controls before matching.</div>
+                        </td>
+                      </tr>
+                    </table>
+                  </td>
+                  <td class="stack-col" width="50%" valign="top" style="padding-left:8px;">
+                    <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="background-color:#fdf7fa; border-radius:16px;">
+                      <tr>
+                        <td style="padding:20px;">
+                          <div style="font-family:'Montserrat', Arial, sans-serif; font-size:10px; font-weight:700; letter-spacing:1.4px; text-transform:uppercase; color:#e11d74;">Featured Showcase</div>
+                          <div style="margin-top:6px; font-family:'Montserrat', Arial, sans-serif; font-size:14px; font-weight:700; color:#111115;">India Startup Safari &rsquo;26</div>
+                          <div style="margin-top:6px; font-family:'Montserrat', Arial, sans-serif; font-size:12px; line-height:1.6; color:#52525b;">Showcasing real-life fitness consistency live at Patna Science City.</div>
+                        </td>
+                      </tr>
+                    </table>
+                  </td>
+                </tr>
+              </table>
             </td>
           </tr>
 
-          <!-- Light Clean Brand Footer -->
+          <!-- 8. Animated Dark Launching Soon FITKNOCKK Showcase (Matches Home Page #community Signature) -->
           <tr>
-            <td class="mobile-pad" style="background-color:#ffffff; padding:30px 44px 32px 44px; text-align:center; border-top:1px solid #f3e6ed;">
+            <td class="mobile-pad" background="https://preview.jervix.com/images/fitknockk/ai-gym-partners.jpg" style="background-color:#0c0a0d; background-image:linear-gradient(180deg, rgba(12,10,13,0.84) 0%, rgba(22,8,16,0.58) 50%, rgba(12,10,13,0.88) 100%), url('https://preview.jervix.com/images/fitknockk/ai-gym-partners.jpg'); background-size:cover; background-position:center; padding:44px 36px; text-align:center;">
+              <!-- Live Pulse Launch Badge -->
+              <table role="presentation" align="center" cellspacing="0" cellpadding="0" border="0" style="margin:0 auto 20px auto; background-color:rgba(255,255,255,0.1); border-radius:999px;">
+                <tr>
+                  <td style="padding:7px 16px; font-family:'Montserrat', Arial, sans-serif; font-size:10px; font-weight:700; letter-spacing:1.8px; text-transform:uppercase; color:#f472b6;">
+                    <span class="fk-pulse-dot" style="display:inline-block; width:8px; height:8px; border-radius:999px; background-color:#e11d74; vertical-align:middle; margin-right:8px;"></span>Launching Soon &bull; Winter 2026
+                  </td>
+                </tr>
+              </table>
+
+              <!-- Animated Knockout FITKNOCKK Wordmark (Matches Home Page F + Stretched ITKNOCKK) -->
+              <table role="presentation" align="center" cellspacing="0" cellpadding="0" border="0" style="margin:0 auto 18px auto;">
+                <tr>
+                  <td align="center" valign="bottom">
+                    <div style="display:inline-flex; align-items:flex-end; justify-content:center;">
+                      <div class="fk-knockout-f-box" style="position:relative; width:74px; height:60px; margin-right:-22px; transform:translateY(3px);">
+                        <div class="fk-animated-fill fk-f-mask" style="position:absolute; top:0; right:0; bottom:0; left:0;"></div>
+                        <svg viewBox="0 0 92 74" fill="none" style="position:absolute; top:0; right:0; bottom:0; left:0; width:100%; height:100%; pointer-events:none;">
+                          <path d="M7 22.5C28 15.5 56 9.5 89 5.5C64 13 38 19.5 11 25.5L7 22.5Z" stroke="rgba(255,255,255,0.38)" stroke-width="0.9" />
+                          <path d="M27.5 17.5L33.5 16L23.5 64.5L17.5 71L18.5 63.5L27.5 17.5Z" stroke="rgba(255,255,255,0.38)" stroke-width="0.9" />
+                          <path d="M8 44.5C26 40 46 36 69 33.5C50 38.5 31 43 10.5 47.5L8 44.5Z" stroke="rgba(255,255,255,0.38)" stroke-width="0.9" />
+                        </svg>
+                      </div>
+                      <span class="fk-animated-fill fk-wordmark-text fk-knockout-text" style="font-family:'Montserrat', Arial, sans-serif; font-size:44px; font-weight:900; font-style:italic; letter-spacing:4.5px; line-height:1; padding-right:10px; padding-bottom:2px; text-transform:uppercase;">
+                        ITKNOCKK
+                      </span>
+                    </div>
+                  </td>
+                </tr>
+              </table>
+
+              <h3 style="margin:0 0 12px 0; font-family:'Montserrat', Arial, sans-serif; font-size:21px; font-weight:800; line-height:1.3; color:#ffffff;">
+                We are excited to launch soon&mdash;<span style="color:#f472b6;">be a part of our journey.</span>
+              </h3>
+              <p style="margin:0 0 24px 0; font-family:'Montserrat', Arial, sans-serif; font-size:14px; font-weight:500; font-style:italic; line-height:1.6; color:rgba(255,255,255,0.85);">
+                &ldquo;Because nobody should ever skip the gym, a morning run, or a garden walk feeling alone.&rdquo;
+              </p>
+
+              <!--[if mso]>
+              <v:roundrect xmlns:v="urn:schemas-microsoft-com:vml" xmlns:w="urn:schemas-microsoft-com:office:word" href="https://preview.jervix.com/demos/fitknockk" style="height:44px;v-text-anchor:middle;width:230px;" arcsize="50%" strokecolor="#e11d74" fillcolor="#e11d74">
+                <w:anchorlock/>
+                <center style="color:#ffffff;font-family:Arial,sans-serif;font-size:12px;font-weight:bold;letter-spacing:1px;">JOIN EARLY ACCESS &rarr;</center>
+              </v:roundrect>
+              <![endif]-->
+              <!--[if !mso]><!-->
+              <a href="https://preview.jervix.com/demos/fitknockk" style="display:inline-block; background-color:#e11d74; border-radius:999px; padding:13px 28px; font-family:'Montserrat', Arial, sans-serif; font-size:11px; font-weight:700; letter-spacing:1.4px; text-transform:uppercase; color:#ffffff;">
+                Join Early Access &rarr;
+              </a>
+              <!--<![endif]-->
+            </td>
+          </tr>
+
+          <!-- 9. Clean Light Editorial Footer -->
+          <tr>
+            <td class="mobile-pad" style="background-color:#ffffff; padding:32px 44px 34px 44px; text-align:center;">
               <a href="https://preview.jervix.com/demos/fitknockk" style="display:inline-block; margin-bottom:14px;">
                 <img src="https://preview.jervix.com/images/fitknockk/logo.png" alt="FitKnockk" height="28" style="height:28px; width:auto; margin:0 auto;" />
               </a>
 
               <p style="margin:0 0 12px 0; font-family:'Montserrat', Arial, sans-serif; font-size:12px; font-weight:500; line-height:1.7; color:#52525b;">
                 Building Real-Life Fitness Consistency &bull; Launching Winter 2026<br />
-                <a href="https://preview.jervix.com/demos/fitknockk" style="color:#e11d74; font-weight:600;">Visit Preview</a>
+                <a href="https://preview.jervix.com/demos/fitknockk" style="color:#e11d74; font-weight:600;">Explore Live Demo</a>
                 &nbsp;&bull;&nbsp;
                 <a href="https://www.instagram.com/fitknockk/?hl=en" style="color:#111115; font-weight:600;">Instagram (@fitknockk)</a>
               </p>
